@@ -1479,7 +1479,6 @@ do
 		{"rarescanner"},
 		{"rematch"},
 		{"skada"},
-		{"vanaskos"},
 		{"weak_auras"},
 	}
 

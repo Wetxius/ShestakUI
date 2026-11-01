@@ -74,7 +74,6 @@ C["skins"] = {
 	["rarescanner"] = false,					-- RareScanner skin
 	["rematch"] = false,						-- Rematch skin
 	["skada"] = false,							-- Skada skin
-	["vanaskos"] = false,						-- VanasKoS skin
 	["weak_auras"] = false,						-- WeakAuras skin
 }
 

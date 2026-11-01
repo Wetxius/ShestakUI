@@ -212,7 +212,6 @@
 	<Script file="Modules\Skins\RareScanner.lua"/>
 	<Script file="Modules\Skins\Rematch.lua"/>
 	<Script file="Modules\Skins\Skada.lua"/>
-	<Script file="Modules\Skins\VanasKoS.lua"/>
 	<Script file="Modules\Skins\WeakAuras.lua"/>
 
 	<Script file="Modules\Tooltip\Tooltip.lua"/>
