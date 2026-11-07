@@ -69,10 +69,7 @@ local function LoadSkin()
 		slot:SetFrameLevel(slot:GetFrameLevel() + 2)
 		slot:SetTemplate("Default")
 
-		icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
-		icon:ClearAllPoints()
-		icon:SetPoint("TOPLEFT", 2, -2)
-		icon:SetPoint("BOTTOMRIGHT", -2, 2)
+		icon:CropIcon()
 
 		if slot.popoutButton:GetPoint() == "TOP" then
 			slot.popoutButton:SetPoint("TOP", slot, "BOTTOM", 0, 2)
