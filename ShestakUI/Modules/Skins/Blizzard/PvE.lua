@@ -396,7 +396,12 @@ local function LoadSkin()
 	T.SkinEditBox(LFGListApplicationDialogDescription)
 	T.SkinEditBox(LFGListFrame.EntryCreation.Name, nil, 17)
 	T.SkinEditBox(LFGListFrame.EntryCreation.ItemLevel.EditBox, nil, 17)
-	T.SkinEditBox(LFGListFrame.EntryCreation.VoiceChat.EditBox, nil, 17)
+	if LFGListFrame.EntryCreation.VoiceChat.EditBox then -- BETA remove after 12.1.7
+		T.SkinEditBox(LFGListFrame.EntryCreation.VoiceChat.EditBox, nil, 17)
+	end
+	if LFGListFrame.EntryCreation.VoiceChat.Dropdown then
+		T.SkinDropDownBox(LFGListFrame.EntryCreation.VoiceChat.Dropdown)
+	end
 	T.SkinEditBox(LFGListFrame.EntryCreation.Description)
 	T.SkinDropDownBox(LFGListEntryCreationGroupDropdown)
 	T.SkinDropDownBox(LFGListEntryCreationActivityDropdown)
