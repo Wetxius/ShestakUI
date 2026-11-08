@@ -260,6 +260,7 @@ local function LoadSkin()
 					hooksecurefunc(frame.Button.BorderSheen, "Show", function()
 						frame.Button.BorderSheen:Hide()
 					end)
+					frame.Button.BorderShadow:SetAlpha(0)
 
 					frame.Button.AssistedCombatIconCover:Hide()
 					hooksecurefunc(frame.Button.AssistedCombatIconCover, "SetShown", function()
