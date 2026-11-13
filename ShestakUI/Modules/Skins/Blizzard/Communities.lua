@@ -205,8 +205,8 @@ local function LoadSkin()
 	ClubFinderGuildFinderFrame.OptionsList.Search:SetPoint("TOP", ClubFinderGuildFinderFrame.OptionsList.SearchBox, "BOTTOM", 0, -3)
 	T.SkinEditBox(ClubFinderGuildFinderFrame.OptionsList.SearchBox, 146, 18)
 
-	ClubFinderGuildFinderFrame.ClubFinderSearchTab:SetPoint("TOPLEFT", CommunitiesFrame, "TOPRIGHT", 5, -30)
-	ClubFinderCommunityAndGuildFinderFrame.ClubFinderSearchTab:SetPoint("TOPLEFT", CommunitiesFrame, "TOPRIGHT", 5, -30)
+	ClubFinderGuildFinderFrame.ClubFinderSearchTab:SetPoint("TOPLEFT", CommunitiesFrame, "TOPRIGHT", 3, -30)
+	ClubFinderCommunityAndGuildFinderFrame.ClubFinderSearchTab:SetPoint("TOPLEFT", CommunitiesFrame, "TOPRIGHT", 3, -30)
 
 	T.SkinCheckBox(ClubFinderGuildFinderFrame.OptionsList.TankRoleFrame.Checkbox)
 	T.SkinCheckBox(ClubFinderGuildFinderFrame.OptionsList.HealerRoleFrame.Checkbox)
@@ -357,6 +357,23 @@ local function LoadSkin()
 	Avatar.Selector.OkayButton:SkinButton()
 	Avatar.Selector.CancelButton:SkinButton()
 
+	hooksecurefunc(Avatar.ScrollBox, "Update", function(self)
+		for i = 1, self.ScrollTarget:GetNumChildren() do
+			local child = select(i, self.ScrollTarget:GetChildren())
+			if child and not child.styled then
+				local icon = child.Icon
+				if icon then
+					child:StyleButton(true)
+					child:SetTemplate("Default")
+
+					icon:CropIcon()
+				end
+
+				child.styled = true
+			end
+		end
+	end)
+
 	-- Tab
 	local function SkinTab(tab)
 		tab:GetRegions():Hide()
@@ -364,9 +381,7 @@ local function LoadSkin()
 		tab:CreateBackdrop("Default")
 		tab.backdrop:SetAllPoints()
 		tab:StyleButton()
-		tab.Icon:SetPoint("TOPLEFT", 2, -2)
-		tab.Icon:SetPoint("BOTTOMRIGHT", -2, 2)
-		tab.Icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
+		tab.Icon:CropIcon()
 	end
 
 	SkinTab(CommunitiesFrame.ChatTab)
