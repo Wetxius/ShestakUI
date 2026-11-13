@@ -630,14 +630,15 @@ end
 -- From OneBag
 local BAGTYPE_PROFESSION = 0x0008 + 0x0010 + 0x0020 + 0x0040 + 0x0080 + 0x0200 + 0x0400 + 0x10000
 local BAGTYPE_FISHING = 32768
-
 function Stuffing:BagType(bag)
 	local bagType = select(2, C_Container.GetContainerNumFreeSlots(bag))
 
-	if bagType and bit.band(bagType, BAGTYPE_FISHING) > 0 then
-		return ST_FISHBAG
-	elseif bagType and bit.band(bagType, BAGTYPE_PROFESSION) > 0 then
-		return ST_SPECIAL
+	if bagType then
+		if bit.band(bagType, BAGTYPE_FISHING) > 0 then
+			return ST_FISHBAG
+		elseif bit.band(bagType, BAGTYPE_PROFESSION) > 0 then
+			return ST_SPECIAL
+		end
 	end
 
 	return ST_NORMAL
