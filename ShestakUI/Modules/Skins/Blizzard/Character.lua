@@ -52,8 +52,13 @@ local function LoadSkin()
 		"SecondaryHandSlot"
 	}
 
+	if T.newPatch then
+	select(18, CharacterMainHandSlot:GetRegions()):Hide()
+	select(18, CharacterSecondaryHandSlot:GetRegions()):Hide()
+	else
 	select(17, CharacterMainHandSlot:GetRegions()):Hide()
 	select(17, CharacterSecondaryHandSlot:GetRegions()):Hide()
+	end
 
 	for _, i in pairs(slots) do
 		_G["Character"..i.."Frame"]:Hide()

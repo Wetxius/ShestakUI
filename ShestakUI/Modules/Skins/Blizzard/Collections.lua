@@ -404,10 +404,12 @@ local function LoadSkin()
 	T.SkinEditBox(ToyBox.searchBox, nil, 18)
 	T.SkinNextPrevButton(ToyBox.PagingFrame.PrevPageButton)
 	T.SkinNextPrevButton(ToyBox.PagingFrame.NextPageButton)
-	ToyBox.progressBar:StripTextures()
-	ToyBox.progressBar:CreateBackdrop("Overlay")
-	ToyBox.progressBar:SetStatusBarTexture(C.media.texture)
-	ToyBox.progressBar:SetFrameLevel(ToyBox.progressBar:GetFrameLevel() + 2)
+
+	local progressBar = ToyBox.progressBar or ToyBox.ProgressTracker -- BETA
+	progressBar:StripTextures()
+	progressBar:CreateBackdrop("Overlay")
+	progressBar:SetStatusBarTexture(C.media.texture)
+	progressBar:SetFrameLevel(progressBar:GetFrameLevel() + 2)
 
 	ToyBox.FilterDropdown:SetPoint("TOPLEFT", ToyBox.searchBox, "TOPRIGHT", 5, 2)
 

@@ -401,11 +401,19 @@ local function SkinIcon(icon, t, parent)
 
 	icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
 	icon:SetParent(t and icon.b or parent)
+
+	if T.newPatch then
+		T.ResetTexCoord(icon)
+	end
 end
 
 local function CropIcon(icon)
 	icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
 	icon:SetInside()
+
+	if T.newPatch then
+		T.ResetTexCoord(icon)
+	end
 end
 
 ----------------------------------------------------------------------------------------
@@ -1022,10 +1030,7 @@ function T.SkinIconSelectionFrame(frame, frameNameOverride)
 				child:StyleButton(true)
 				child:SetTemplate("Default")
 
-				child.Icon:ClearAllPoints()
-				child.Icon:SetPoint("TOPLEFT", 2, -2)
-				child.Icon:SetPoint("BOTTOMRIGHT", -2, 2)
-				child.Icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
+				child.Icon:CropIcon()
 				if texture then
 					child.Icon:SetTexture(texture)
 				end
@@ -1188,8 +1193,8 @@ function T.SkinFrameTab(frame)
 	frame:SetSize(34, 44)
 
 	frame:CreateBackdrop("Overlay")
-	frame.backdrop:SetPoint("TOPLEFT", 2, -2)
-	frame.backdrop:SetPoint("BOTTOMRIGHT", -2, 2)
+	frame.backdrop:SetPoint("TOPLEFT", -1, -2)
+	frame.backdrop:SetPoint("BOTTOMRIGHT", -5, 2)
 
 	if frame.Background then
 		frame.Background:SetAlpha(0)
@@ -1214,11 +1219,12 @@ end
 function T.SkinSideTabs(tab)
 	tab:CreateBackdrop("Overlay")
 	tab.backdrop:SetPoint("TOPLEFT", 1, -3)
-	tab.backdrop:SetPoint("BOTTOMRIGHT", -2, 3)
+	tab.backdrop:SetPoint("BOTTOMRIGHT", -5, 3)
 
-	tab.Icon:SetInside(tab.backdrop)
-	tab.Icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
-	T.ResetTexCoord(tab.Icon)
+	if tab.Icon then
+		tab.Icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
+		T.ResetTexCoord(tab.Icon)
+	end
 
 	if tab.Background then
 		tab.Background:SetAlpha(0)
@@ -1240,17 +1246,6 @@ function T.SkinSideTabs(tab)
 
 	if tab.TabGlow then
 		tab.TabGlow:SetAlpha(0)
-	end
-
-	-- Hover texture
-	for _, region in next, {tab:GetRegions()} do
-		if region:IsObjectType("Texture") then
-			if region:GetAtlas() == "QuestLog-Tab-side-Glow-hover" then
-				region:SetPoint("TOPLEFT", 4, -4)
-				region:SetPoint("BOTTOMRIGHT", -4, 4)
-				region:SetColorTexture(1, 1, 1, 0.3)
-			end
-		end
 	end
 end
 

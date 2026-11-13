@@ -54,11 +54,12 @@ local function LoadSkin()
 	for _, name in pairs({"Prof0ToolSlot", "Prof0Gear0Slot", "Prof0Gear1Slot", "Prof1ToolSlot", "Prof1Gear0Slot", "Prof1Gear1Slot", "CookingToolSlot", "CookingGear0Slot", "FishingToolSlot", "FishingGear0Slot", "FishingGear1Slot"}) do
 		local button = frame.CraftingPage[name]
 		if button then
-			button:StripTextures()
+			button:StyleButton(nil, 0)
 			button.icon:SkinIcon()
 			T.SkinIconBorder(button.IconBorder, button.icon:GetParent().backdrop)
 			button:SetNormalTexture(0)
 			button:SetPushedTexture(0)
+			button.Mask:Hide()
 		end
 	end
 
