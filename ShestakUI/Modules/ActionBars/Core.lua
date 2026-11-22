@@ -15,7 +15,6 @@ frame:SetScript("OnEvent", function()
 	MainActionBar:UnregisterAllEvents()
 
 	PetActionBar:EnableMouse(false)
-	-- PetActionBar:UnregisterAllEvents() -- need to wait entering world
 	StanceBar:EnableMouse(false)
 	StanceBar:UnregisterAllEvents()
 
@@ -24,12 +23,6 @@ frame:SetScript("OnEvent", function()
 		PlayerSpellsMicroButton:ClearAllPoints()
 		PlayerSpellsMicroButton:SetPoint("TOP", UIParent, "TOP", 0, 100) -- hide missing talent alert
 	end
-
-	-- MainActionBar.ignoreFramePositionManager = true
-	-- MainActionBar:SetAttribute("ignoreFramePositionManager", true)
-
-	-- EditModeUtil.GetRightActionBarWidth = function() return 100 end -- prevent error in GetRightContainerAnchor, abs is nil
-	-- EditModeUtil.GetBottomActionBarHeight = function() return 225 end
 
 	local elements = {
 		OverrideActionBar, PossessActionBar, StatusTrackingBarManager, BagsBar,
@@ -59,7 +52,6 @@ frame:SetScript("OnEvent", function()
 		local b = _G["OverrideActionBarButton"..i]
 		b:UnregisterAllEvents()
 		b:SetAttribute("statehidden", true)
-		-- b:SetAttribute("showgrid", 1)
 	end
 
 	-- Enable grid showing
