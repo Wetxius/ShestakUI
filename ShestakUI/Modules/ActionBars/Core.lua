@@ -7,26 +7,26 @@ if C.actionbar.enable ~= true then return end
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("PLAYER_LOGIN")
 frame:SetScript("OnEvent", function()
-	MainActionBar:SetMovable(true) -- need for scale
-	MainActionBar:SetUserPlaced(true)
-	MainActionBar:SetScale(0.0001)
+	-- MainActionBar:SetMovable(true) -- need for scale
+	-- MainActionBar:SetUserPlaced(true)
+	-- MainActionBar:SetScale(0.0001)
 	MainActionBar:SetAlpha(0)
 	MainActionBar:EnableMouse(false)
-	MainActionBar:UnregisterAllEvents()
+	-- MainActionBar:UnregisterAllEvents()
 
 	PetActionBar:EnableMouse(false)
 	StanceBar:EnableMouse(false)
 	StanceBar:UnregisterAllEvents()
 
 	if not C.actionbar.micromenu then
-		MicroMenu:Hide()
+		MicroMenu:SetParent(T.Hider)
 		PlayerSpellsMicroButton:ClearAllPoints()
 		PlayerSpellsMicroButton:SetPoint("TOP", UIParent, "TOP", 0, 100) -- hide missing talent alert
 	end
 
 	local elements = {
 		OverrideActionBar, PossessActionBar, StatusTrackingBarManager, BagsBar,
-		MultiBarBottomLeft.QuickKeybindGlow, MultiBarLeft.QuickKeybindGlow, MultiBarBottomRight.QuickKeybindGlow, MultiBarRight.QuickKeybindGlow,
+		-- MultiBarBottomLeft.QuickKeybindGlow, MultiBarLeft.QuickKeybindGlow, MultiBarBottomRight.QuickKeybindGlow, MultiBarRight.QuickKeybindGlow,
 	}
 
 	if not C_ClassTrial.IsClassTrialCharacter() then
@@ -44,7 +44,8 @@ frame:SetScript("OnEvent", function()
 			f:UnregisterAllEvents()
 		end
 
-		f:Hide()
+		-- f:Hide()
+		f:SetParent(T.Hider)
 		f:SetAlpha(0)
 	end
 
