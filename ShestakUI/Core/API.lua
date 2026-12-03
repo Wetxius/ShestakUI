@@ -404,18 +404,14 @@ local function SkinIcon(icon, t, parent)
 	icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
 	icon:SetParent(t and icon.b or parent)
 
-	if T.newPatch then
-		T.ResetTexCoord(icon)
-	end
+	T.ResetTexCoord(icon)
 end
 
 local function CropIcon(icon)
 	icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
 	icon:SetInside()
 
-	if T.newPatch then
-		T.ResetTexCoord(icon)
-	end
+	T.ResetTexCoord(icon)
 end
 
 ----------------------------------------------------------------------------------------

@@ -42,11 +42,6 @@ local function LoadSkin()
 	end
 
 	local LinkButton = frame.CraftingPage.LinkButton
-	if not T.newPatch then -- BETA
-		LinkButton:GetNormalTexture():SetTexCoord(0.25, 0.7, 0.37, 0.75)
-		LinkButton:GetPushedTexture():SetTexCoord(0.25, 0.7, 0.45, 0.8)
-		LinkButton:GetHighlightTexture():Kill()
-	end
 	LinkButton:CreateBackdrop("Overlay")
 	LinkButton:SetSize(17, 14)
 	LinkButton:SetPoint("LEFT", ProfessionsFrame.CraftingPage.RankBar, "RIGHT", 1, -3)

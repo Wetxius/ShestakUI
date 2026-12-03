@@ -139,9 +139,6 @@ Minimap:SetFrameLevel(2)
 
 -- Hide Border
 MinimapCompassTexture:Hide()
-if not T.newPatch then
-	MinimapCluster.BorderTop:StripTextures()
-end
 
 -- Hide Zoom Buttons
 Minimap.ZoomIn:Kill()
