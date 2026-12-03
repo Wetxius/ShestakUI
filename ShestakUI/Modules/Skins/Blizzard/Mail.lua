@@ -147,7 +147,7 @@ local function LoadSkin()
 		local b = _G["OpenMailAttachmentButton"..i]
 		local t = _G["OpenMailAttachmentButton"..i.."IconTexture"]
 
-		b:StripTextures()
+		b:SetNormalTexture(0)
 		b:SetTemplate("Default")
 		b:StyleButton()
 		b.IconBorder:SetAlpha(0)
