@@ -349,7 +349,6 @@ local function LoadSkin()
 				list.SearchOptions.SearchString,
 				selling.SaleItemFrame.Quantity.InputBox,
 				config.DiscordLink.InputBox,
-				config.BugReportLink.InputBox,
 				cancelling.SearchFilter,
 				AuctionatorBuyCommodityFrame.DetailsContainer.Quantity,
 			}
