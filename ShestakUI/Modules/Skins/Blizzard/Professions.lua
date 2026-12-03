@@ -225,7 +225,7 @@ local function LoadSkin()
 					item:SetPushedTexture(0)
 					item:SetHighlightTexture(0)
 
-					local icon = item:GetRegions()
+					local icon = item.icon
 					icon:SkinIcon()
 					item.IconBorder:Kill()
 
