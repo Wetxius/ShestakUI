@@ -19,14 +19,13 @@ frame:SetScript("OnEvent", function()
 	StanceBar:UnregisterAllEvents()
 
 	if not C.actionbar.micromenu then
-		MicroMenu:SetParent(T.Hider)
+		MicroMenuContainer:SetParent(T.Hider)
 		PlayerSpellsMicroButton:ClearAllPoints()
 		PlayerSpellsMicroButton:SetPoint("TOP", UIParent, "TOP", 0, 100) -- hide missing talent alert
 	end
 
 	local elements = {
-		OverrideActionBar, PossessActionBar, StatusTrackingBarManager, BagsBar,
-		-- MultiBarBottomLeft.QuickKeybindGlow, MultiBarLeft.QuickKeybindGlow, MultiBarBottomRight.QuickKeybindGlow, MultiBarRight.QuickKeybindGlow,
+		OverrideActionBar, PossessActionBar, StatusTrackingBarManager, BagsBar
 	}
 
 	if not C_ClassTrial.IsClassTrialCharacter() then
