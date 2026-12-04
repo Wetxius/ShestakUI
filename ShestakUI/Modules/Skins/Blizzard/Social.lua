@@ -56,8 +56,8 @@ local function LoadSkin()
 		QuickJoinFrame.JoinQueueButton,
 		QuickJoinRoleSelectionFrame.AcceptButton,
 		QuickJoinRoleSelectionFrame.CancelButton,
-		SocialUIFrame.BattleNetBroadcastFrame.CancelButton,
-		SocialUIFrame.BattleNetBroadcastFrame.UpdateButton,
+		-- SocialUIFrame.BattleNetBroadcastFrame.CancelButton,
+		-- SocialUIFrame.BattleNetBroadcastFrame.UpdateButton,
 		RecruitAFriendFrame.RewardClaiming.ClaimOrViewRewardButton,
 		RecruitAFriendFrame.RecruitmentButton,
 		RecruitAFriendFrame.SplashFrame.OKButton,
@@ -68,6 +68,11 @@ local function LoadSkin()
 		SocialUIFrame.IgnoreListFrame.BlockButton,
 		SocialUIFrame.IgnoreListFrame.UnblockButton
 	}
+
+	if not T.newPatch then
+		tinsert(buttons, SocialUIFrame.BattleNetBroadcastFrame.CancelButton)
+		tinsert(buttons, SocialUIFrame.BattleNetBroadcastFrame.UpdateButton)
+	end
 
 	for i = 1, #buttons do
 		local button = buttons[i]
@@ -234,21 +239,13 @@ local function LoadSkin()
 	end)
 
 	-- BNet Frame
-	-- do
-		-- local b = SocialUIFrame.ContactsMenuButton
-		-- b:SkinButton()
-		-- b:SetSize(23, 23)
-	-- end
+	if SocialUIFrame.BattleNetBroadcastFrame then -- BETA
+		SocialUIFrame.BattleNetBroadcastFrame:CreateBackdrop("Transparent")
+		SocialUIFrame.BattleNetBroadcastFrame.backdrop:SetPoint("TOPLEFT", 6, 1)
+		SocialUIFrame.BattleNetBroadcastFrame.backdrop:SetPoint("BOTTOMRIGHT", -4, 1)
 
-	SocialUIFrame.BattleNetBroadcastFrame:CreateBackdrop("Transparent")
-	SocialUIFrame.BattleNetBroadcastFrame.backdrop:SetPoint("TOPLEFT", 6, 1)
-	SocialUIFrame.BattleNetBroadcastFrame.backdrop:SetPoint("BOTTOMRIGHT", -4, 1)
-
-	T.SkinEditBox(SocialUIFrame.BattleNetBroadcastFrame.EditBox, nil, 18)
-
-	-- SocialUIFrame.UnavailableInfoFrame:CreateBackdrop("Transparent")
-	-- SocialUIFrame.UnavailableInfoFrame.backdrop:SetPoint("TOPLEFT", 4, -4)
-	-- SocialUIFrame.UnavailableInfoFrame.backdrop:SetPoint("BOTTOMRIGHT", -4, 4)
+		T.SkinEditBox(SocialUIFrame.BattleNetBroadcastFrame.EditBox, nil, 18)
+	end
 
 	FriendsFrame:SetTemplate("Transparent")
 
