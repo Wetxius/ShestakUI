@@ -38,7 +38,6 @@
 	<Script file="EventTrace.lua"/>
 	<Script file="ExpansionLandingPage.lua"/>
 	<Script file="FlightMap.lua"/>
-	<Script file="Friends.lua"/>
 	<Script file="Garrison.lua"/>
 	<Script file="GenericTrait.lua"/>
 	<Script file="Gossip.lua"/>
