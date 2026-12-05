@@ -6,19 +6,15 @@ if C.skins.blizzard_frames ~= true then return end
 ----------------------------------------------------------------------------------------
 local function LoadSkin()
 	local frame = ItemUpgradeFrame
-	T.SkinCloseButton(frame.CloseButton)
+	T.SkinFrame(frame)
 
-	frame:StripTextures()
-	frame:SetTemplate("Transparent")
-	ItemUpgradeFramePortrait:SetAlpha(0)
-
-	frame.UpgradeItemButton:StripTextures()
+	frame.UpgradeItemButton.ButtonFrame:Hide()
+	frame.UpgradeItemButton.EmptySlotGlow:SetTexture("")
 	frame.UpgradeItemButton:SetTemplate("Default")
 	frame.UpgradeItemButton:StyleButton()
 	frame.UpgradeItemButton:GetNormalTexture():SetInside()
 	frame.UpgradeItemButton.IconBorder:SetAlpha(0)
-	frame.UpgradeItemButton.icon:SetInside()
-	frame.UpgradeItemButton.icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
+	frame.UpgradeItemButton.icon:CropIcon()
 
 	hooksecurefunc(ItemUpgradeFrame, "UpdateUpgradeItemInfo", function(self)
 		if self.upgradeInfo then
