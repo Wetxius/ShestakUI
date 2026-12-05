@@ -5,16 +5,11 @@ if C.skins.blizzard_frames ~= true then return end
 --	Mail skin
 ----------------------------------------------------------------------------------------
 local function LoadSkin()
-	MailFrame:StripTextures()
-	MailFrame:CreateBackdrop("Transparent")
-	MailFrame.backdrop:SetPoint("TOPLEFT", 0, 0)
-	MailFrame.backdrop:SetPoint("BOTTOMRIGHT", 0, 0)
+	T.SkinFrame(MailFrame, true, 0, 0)
 
 	InboxFrame:StripTextures()
-	MailFrameInset:StripTextures()
 	SendMailMoneyInset:StripTextures()
 	SendMailMoneyBg:StripTextures()
-	MailFramePortrait:SetAlpha(0)
 
 	for i = 1, INBOXITEMS_TO_DISPLAY do
 		local bg = _G["MailItem"..i]
@@ -28,6 +23,7 @@ local function LoadSkin()
 		b:StripTextures()
 		b:SetTemplate("Default")
 		b:StyleButton()
+		b:SetSize(36, 36)
 
 		local t = _G["MailItem"..i.."ButtonIcon"]
 		t:CropIcon()
@@ -98,12 +94,10 @@ local function LoadSkin()
 	T.SkinCheckBox(SendMailSendMoneyButton)
 	T.SkinCheckBox(SendMailCODButton)
 
-	-- Open mail (cod)
-	OpenMailFrame:StripTextures(true)
-	OpenMailFrame:CreateBackdrop("Transparent")
+	-- Open mail
+	T.SkinFrame(OpenMailFrame, true)
 	OpenMailFrame.backdrop:SetPoint("TOPLEFT", -5, 0)
 	OpenMailFrame.backdrop:SetPoint("BOTTOMRIGHT", 0, 0)
-	OpenMailFrameInset:StripTextures()
 
 	T.SkinCloseButton(OpenMailFrameCloseButton, OpenMailFrame.backdrop)
 	OpenMailReportSpamButton:SkinButton()
@@ -122,21 +116,15 @@ local function LoadSkin()
 	InvoiceTextFontNormal:SetTextColor(1, 1, 1)
 	OpenMailArithmeticLine:Kill()
 
-	OpenMailLetterButton:StripTextures()
+	OpenMailLetterButton:SetNormalTexture(0)
 	OpenMailLetterButton:SetTemplate("Default")
 	OpenMailLetterButton:StyleButton()
-	OpenMailLetterButtonIconTexture:SetTexCoord(0.1, 0.9, 0.1, 0.9)
-	OpenMailLetterButtonIconTexture:ClearAllPoints()
-	OpenMailLetterButtonIconTexture:SetPoint("TOPLEFT", 2, -2)
-	OpenMailLetterButtonIconTexture:SetPoint("BOTTOMRIGHT", -2, 2)
+	OpenMailLetterButtonIconTexture:CropIcon()
 
-	OpenMailMoneyButton:StripTextures()
+	OpenMailMoneyButton:SetNormalTexture(0)
 	OpenMailMoneyButton:SetTemplate("Default")
 	OpenMailMoneyButton:StyleButton()
-	OpenMailMoneyButtonIconTexture:SetTexCoord(0.1, 0.9, 0.1, 0.9)
-	OpenMailMoneyButtonIconTexture:ClearAllPoints()
-	OpenMailMoneyButtonIconTexture:SetPoint("TOPLEFT", 2, -2)
-	OpenMailMoneyButtonIconTexture:SetPoint("BOTTOMRIGHT", -2, 2)
+	OpenMailMoneyButtonIconTexture:CropIcon()
 
 	for i = 1, ATTACHMENTS_MAX_RECEIVE do
 		local b = _G["OpenMailAttachmentButton"..i]
