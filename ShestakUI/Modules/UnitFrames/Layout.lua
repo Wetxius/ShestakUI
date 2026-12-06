@@ -824,6 +824,7 @@ local function Shared(self, unit)
 				self.Portrait:SetFrameLevel(self.Health:GetFrameLevel())
 				self.Portrait.backdrop:Hide()
 				self.Portrait:SetAlpha(0.5)
+				self.Portrait.Icon.ignored = true
 			end
 		end
 
