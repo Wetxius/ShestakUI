@@ -371,7 +371,8 @@ local OnTooltipSetUnit = function(self)
 	local name, realm = UnitName(unit)
 	local race, englishRace = UnitRace(unit)
 	local level = UnitLevel(unit)
-	local levelColor = GetCreatureDifficultyColor(level)
+	-- local levelColor = GetCreatureDifficultyColor(level)
+	local levelColor = GetDifficultyColor(C_PlayerInfo.GetContentDifficultyCreatureForPlayer(unit))
 	local classification = UnitClassification(unit)
 	local creatureType = UnitCreatureType(unit)
 	local _, faction = UnitFactionGroup(unit)
@@ -391,7 +392,6 @@ local OnTooltipSetUnit = function(self)
 	elseif classification == "rare" then classification = " R"
 	elseif classification == "elite" then classification = "+"
 	else classification = "" end
-
 
 	if titleName and C.tooltip.title then
 		name = titleName
@@ -447,8 +447,13 @@ local OnTooltipSetUnit = function(self)
 			if not line or not line:GetText() or UnitIsBattlePetCompanion(unit) then return end
 			local text = line:GetText()
 			if T.NotSecretValue(text) then
-				if (level and text:find("^"..LEVEL)) or (creatureType and text:find("^"..creatureType)) then
+				if level and text:find(LEVEL:lower()) then
 					line:SetFormattedText("|cff%02x%02x%02x%s%s|r %s", levelColor.r * 255, levelColor.g * 255, levelColor.b * 255, level, classification, creatureType or "")
+					local line2 = _G["GameTooltipTextLeft"..i+1]
+					if line2 and line2:GetText():find("^"..creatureType) then
+						line2:SetText("")
+						line2:Hide()
+					end
 					break
 				end
 			end
