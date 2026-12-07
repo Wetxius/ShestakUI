@@ -159,6 +159,7 @@ local function LoadSkin()
 			item.Icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
 			item.Icon:SetDrawLayer("OVERLAY")
 			item.Icon:SetParent(item.border)
+			T.ResetTexCoord(item.Icon)
 
 			hooksecurefunc(item.IconBorder, "SetVertexColor", function(self, r, g, b)
 				if r ~= 0.65882 and g ~= 0.65882 and b ~= 0.65882 then
@@ -170,6 +171,8 @@ local function LoadSkin()
 			hooksecurefunc(item.IconBorder, "Hide", function(self)
 				self:GetParent().border.backdrop:SetBackdropBorderColor(unpack(C.media.border_color))
 			end)
+
+			item.IconBorder:SetVertexColor(item.IconBorder:GetVertexColor())
 
 			item.Count:SetDrawLayer("OVERLAY")
 			item.Count:SetParent(item.border)
