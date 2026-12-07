@@ -436,6 +436,24 @@ if not C.actionbar.show_grid then
 		tinsert(allButtons, button)
 	end
 
+	local function CursorHasAction()
+		local cursorType = GetCursorInfo()
+		return cursorType and cursorType ~= "money" and cursorType ~= "merchant"
+	end
+
+	local function UpdateGrid(show)
+		local dragging = CursorHasAction()
+		for i = 1, #allButtons do
+			local button = allButtons[i]
+			if show then
+				button:SetAlpha(1)
+			end
+			if not dragging and not button:HasAction() then
+				button:SetAlpha(0)
+			end
+		end
+	end
+
 	local frame = CreateFrame("Frame")
 	frame:RegisterEvent("ACTIONBAR_SHOWGRID")
 	frame:RegisterEvent("ACTIONBAR_HIDEGRID")
@@ -450,22 +468,11 @@ if not C.actionbar.show_grid then
 			end
 		elseif event == "ACTIONBAR_PAGE_CHANGED" or event == "ACTIONBAR_UPDATE_STATE" or event == "UPDATE_VEHICLE_ACTIONBAR" then
 			C_Timer.After(0.02, function()
-				for i = 1, #allButtons do
-					local button = allButtons[i]
-					button:SetAlpha(1)
-					if not button:HasAction() then
-						button:SetAlpha(0)
-					end
-				end
+				UpdateGrid(true)
 			end)
 		else
 			C_Timer.After(0.05, function()
-				for i = 1, #allButtons do
-					local button = allButtons[i]
-					if not button:HasAction() then
-						button:SetAlpha(0)
-					end
-				end
+				UpdateGrid()
 			end)
 		end
 	end)
