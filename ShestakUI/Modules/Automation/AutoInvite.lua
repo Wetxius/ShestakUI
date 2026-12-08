@@ -12,7 +12,7 @@ if C.automation.accept_invite == true then
 
 	local ai = CreateFrame("Frame")
 	ai:RegisterEvent("PARTY_INVITE_REQUEST")
-	ai:SetScript("OnEvent", function(_, _, name, _, _, _, _, _, inviterGUID)
+	ai:SetScript("OnEvent", function(_, _, name, _, _, _, _, _, _, inviterGUID)
 		if QueueStatusButton:IsShown() or GetNumGroupMembers() > 0 then return end
 		if CheckFriend(inviterGUID) then
 			RaidWarningUtil.AddMessage(L_INFO_INVITE..name, {r = 0.41, g = 0.8, b = 0.94}, 3)
