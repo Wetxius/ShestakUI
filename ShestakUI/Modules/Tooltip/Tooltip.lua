@@ -450,7 +450,8 @@ local OnTooltipSetUnit = function(self)
 				if level and text:find(LEVEL:lower()) then
 					line:SetFormattedText("|cff%02x%02x%02x%s%s|r %s", levelColor.r * 255, levelColor.g * 255, levelColor.b * 255, level, classification, creatureType or "")
 					local line2 = _G["GameTooltipTextLeft"..i+1]
-					if line2 and line2:GetText():find("^"..creatureType) then
+					local text2 = line2 and line2:GetText()
+					if text2 and creatureType and text2:find("^"..creatureType) then
 						line2:SetText("")
 						line2:Hide()
 					end
