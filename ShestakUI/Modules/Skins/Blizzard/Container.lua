@@ -45,8 +45,13 @@ local function LoadSkin()
 	BagItemSearchBox.backdrop:SetPoint("BOTTOMRIGHT", -2, 0)
 	BagItemSearchBox:ClearAllPoints()
 	BagItemSearchBox:SetPoint("TOPRIGHT", BagItemAutoSortButton, "TOPLEFT", -3, 0)
-	BagItemSearchBox.ClearAllPoints = T.dummy
-	BagItemSearchBox.SetPoint = T.dummy
+	-- Don't replace ClearAllPoints/SetPoint: Blizzard calls them when bags open, which tainted the bank and blocked PurchaseBankTab()
+	hooksecurefunc(BagItemSearchBox, "SetPoint", function(self, _, _, _, x)
+		if x ~= -3 then
+			BagItemSearchBox:ClearAllPoints()
+			BagItemSearchBox:SetPoint("TOPRIGHT", BagItemAutoSortButton, "TOPLEFT", -3, 0)
+		end
+	end)
 
 	BagItemAutoSortButton:SetSize(18, 18)
 	BagItemAutoSortButton:StyleButton()
