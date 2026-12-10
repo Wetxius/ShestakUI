@@ -66,14 +66,21 @@ function t.ADDON_LOADED(addon)
 	if addon == a then
 		DB = ShestakUIChatHistory
 		for frame, elements in next, DB do
-			for element = #elements, 1, -1 do
-				if elements[element].extraData then
-					for _, v in next, elements[element].extraData do
-						if v == "temp" then table.remove(DB[frame], element) break end -- remove TCFH's entries
-						 -- note to authors: passing "temp" in _any_ arg beyond the r,g,b args of AddMessage
-						 -- will allow your message to also be removed upon chat restoration, if you so desire
-						 -- examples: frame:AddMessage("message",r,g,b,"temp")
-						 -- frame:AddMessage("message",r,g,b,chatTypeID,accessID,lineID,"temp")
+			if type(elements) ~= "table" then
+				DB[frame] = nil -- not a list of chat lines (e.g. saved by another build of this module), drop it instead of stopping here
+			else
+				for element = #elements, 1, -1 do
+					local e = elements[element]
+					if type(e) ~= "table" then
+						table.remove(elements, element)
+					elseif type(e.extraData) == "table" then
+						for _, v in next, e.extraData do
+							if v == "temp" then table.remove(DB[frame], element) break end -- remove TCFH's entries
+							 -- note to authors: passing "temp" in _any_ arg beyond the r,g,b args of AddMessage
+							 -- will allow your message to also be removed upon chat restoration, if you so desire
+							 -- examples: frame:AddMessage("message",r,g,b,"temp")
+							 -- frame:AddMessage("message",r,g,b,chatTypeID,accessID,lineID,"temp")
+						end
 					end
 				end
 			end
