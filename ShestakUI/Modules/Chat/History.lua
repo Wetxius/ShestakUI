@@ -118,7 +118,10 @@ function t.PLAYER_ENTERING_WORLD()
 			if id <= Constants.ChatFrameConstants.MaxChatWindows and DB[id] and #DB[id] > 0 then
 				restore(cfid[id], DB[id])
 			end -- restore any history for ChatFrame1-10 (excluding Combat Log)
-			prnt(cfid[id], "|cffBCEE68--- "..HISTORY.." ---|r")
+			local saved = DB[id > Constants.ChatFrameConstants.MaxChatWindows and cfid[id].name or id]
+			if saved and #saved > 0 then
+				prnt(cfid[id], "|cffBCEE68--- "..HISTORY.." ---|r")
+			end -- only mark windows that got saved lines back, so empty windows (e.g. a docked damage meter) stay blank
 		end
 	end
 	t.pew = true
