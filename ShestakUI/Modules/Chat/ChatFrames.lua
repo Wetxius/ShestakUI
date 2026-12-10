@@ -4,19 +4,25 @@ if C.chat.enable ~= true then return end
 ----------------------------------------------------------------------------------------
 --	Style chat frame(by Tukz and p3lim)
 ----------------------------------------------------------------------------------------
-local origs = {}
-
 local function Strip(info, name)
 	return string.format("|Hplayer:%s|h[%s]|h", info, name:gsub("%-[^|]+", ""))
 end
 
 -- Function to rename channel and other stuff
-local function AddMessage(self, text, ...)
-	if type(text) == "string" and canaccessvalue(text) then
-		text = text:gsub("|h%[(%d+)%. .-%]|h", "|h[%1]|h")
-		text = text:gsub("|Hplayer:(.-)|h%[(.-)%]|h", Strip)
+-- Applied to the lines on screen after Blizzard draws them, instead of replacing AddMessage.
+-- A replaced AddMessage taints every Blizzard call to it, e.g. the battleground join/leave
+-- summary, which then errors and repeats every frame (issue #8).
+local function ShortenVisibleLines(self)
+	for _, line in ipairs(self.visibleLines) do
+		local text = line:GetText()
+		if type(text) == "string" and canaccessvalue(text) then
+			local short = text:gsub("|h%[(%d+)%. .-%]|h", "|h[%1]|h")
+			short = short:gsub("|Hplayer:(.-)|h%[(.-)%]|h", Strip)
+			if short ~= text then
+				line:SetText(short)
+			end
+		end
 	end
-	return origs[self](self, text, ...)
 end
 
 -- Global strings
@@ -178,8 +184,7 @@ local function SetChatStyle(frame)
 	end
 
 	if _G[chat] ~= _G["ChatFrame2"] then
-		origs[_G[chat]] = _G[chat].AddMessage
-		_G[chat].AddMessage = AddMessage
+		hooksecurefunc(_G[chat], "RefreshDisplay", ShortenVisibleLines)
 		-- Custom timestamps color
 		local color = C.chat.custom_time_color and T.RGBToHex(unpack(C.chat.time_color)) or ""
 		_G.TIMESTAMP_FORMAT_HHMM = color.."[%I:%M]|r "

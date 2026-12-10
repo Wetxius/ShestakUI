@@ -18,6 +18,26 @@ local function prnt(frame, message)
 	end
 end
 
+-- Restore saved lines through Blizzard's own Clear and BackFillMessage. Handing the saved table to
+-- ReplaceElements made the line list addon-owned, which taints every later AddMessage on that window,
+-- e.g. the battleground join/leave summary (issue #8). Keeps the same 5-line margin as t.pushfront.
+local function restore(frame, elements)
+	frame:Clear()
+	local free = frame.historyBuffer:GetMaxNumElements() - 5
+	for element = #elements, 1, -1 do
+		if free <= 0 then break end
+		local e = elements[element]
+		if type(e) == "table" and type(e.message) == "string" then
+			if e.extraData then
+				frame:BackFillMessage(e.message, e.r, e.g, e.b, unpack(e.extraData, 1, e.extraData.n or #e.extraData))
+			else
+				frame:BackFillMessage(e.message, e.r, e.g, e.b)
+			end
+			free = free - 1
+		end
+	end
+end
+
  -- CircularBuffer bug (feature?) due to modulus usage (CircularBuffer.lua:38,46,123), causing elements to be added at the back when buffer is full, screwing up saved data
 function t.pushfront(frame)
 	if frame == COMBATLOG then return end -- ensure Combat Log is ignored
@@ -68,7 +88,7 @@ function t.ADDON_LOADED(addon)
 				t.pushfront(frame)
 				if DB[frame.name] then
 					t.timestamps(frame)
-					frame.historyBuffer:ReplaceElements(DB[frame.name])
+					restore(frame, DB[frame.name])
 				end
 			end
 		end) -- restore any history for Pet Combat Log and whispers
@@ -96,7 +116,7 @@ function t.PLAYER_ENTERING_WORLD()
 			t.pushfront(cfid[id])
 			t.timestamps(cfid[id])
 			if id <= Constants.ChatFrameConstants.MaxChatWindows and DB[id] and #DB[id] > 0 then
-				cfid[id].historyBuffer:ReplaceElements(DB[id])
+				restore(cfid[id], DB[id])
 			end -- restore any history for ChatFrame1-10 (excluding Combat Log)
 			prnt(cfid[id], "|cffBCEE68--- "..HISTORY.." ---|r")
 		end
