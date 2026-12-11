@@ -147,7 +147,7 @@ function button:PLAYER_LOGIN()
 					if quality and ((quality >= Enum.ItemQuality.Uncommon and quality <= Enum.ItemQuality.Epic)
 						and C_Item.GetItemInventoryTypeByID(itemID) ~= Enum.InventoryType.IndexBodyType
 						and (class == Enum.ItemClass.Weapon
-							or (class == Enum.ItemClass.Armor and subClass ~= Enum.ItemClass.Cosmetic)
+							or (class == Enum.ItemClass.Armor and subClass ~= Enum.ItemArmorSubclass.Cosmetic)
 							or (class == Enum.ItemClass.Gem and subClass == 11)
 							or class == Enum.ItemClass.Profession)) then
 						spell, r, g, b = GetSpellInfo(13262), 0.5, 0.5, 1
