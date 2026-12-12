@@ -438,16 +438,17 @@ end
 -- Register events
 local xCT = CreateFrame("Frame")
 xCT:RegisterEvent("COMBAT_TEXT_UPDATE")
-xCT:RegisterEvent("UNIT_HEALTH")
-xCT:RegisterEvent("UNIT_MANA")
+-- Unit events only matter for ct.unit (player or vehicle); don't receive them for every unit
+xCT:RegisterUnitEvent("UNIT_HEALTH", "player", "vehicle")
+xCT:RegisterUnitEvent("UNIT_MANA", "player", "vehicle")
 xCT:RegisterEvent("PLAYER_REGEN_DISABLED")
 xCT:RegisterEvent("PLAYER_REGEN_ENABLED")
-xCT:RegisterEvent("UNIT_POWER_UPDATE")
+xCT:RegisterUnitEvent("UNIT_POWER_UPDATE", "player", "vehicle")
 if C.combattext.dk_runes and T.class == "DEATHKNIGHT" then
 	xCT:RegisterEvent("RUNE_POWER_UPDATE")
 end
-xCT:RegisterEvent("UNIT_ENTERED_VEHICLE")
-xCT:RegisterEvent("UNIT_EXITING_VEHICLE")
+xCT:RegisterUnitEvent("UNIT_ENTERED_VEHICLE", "player")
+xCT:RegisterUnitEvent("UNIT_EXITING_VEHICLE", "player")
 xCT:RegisterEvent("PLAYER_ENTERING_WORLD")
 xCT:SetScript("OnEvent", OnEvent)
 
@@ -705,7 +706,8 @@ SLASH_XCT2 = "/чсе"
 -- Spam merger
 local SQ
 if C.combattext.merge_aoe_spam then
-	if C.combattext.damage or C.combattext.healing then
+	-- Merged lines are printed in the outgoing frame (xCT4), which only exists when numf == 4
+	if (C.combattext.damage or C.combattext.healing) and numf == 4 then
 		local pairs = pairs
 		SQ = {}
 		for k in pairs(T.aoespam) do
