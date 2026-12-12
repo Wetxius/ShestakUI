@@ -230,11 +230,6 @@ end
 
 -- Auras functions
 
-local Mult = 1
-if T.screenHeight > 1200 then
-	Mult = T.mult
-end
-
 local AurasPostCreateIcon = function(_, button, options)
 	CreateBorderFrame(button)
 
@@ -259,7 +254,7 @@ local AurasPostCreateIcon = function(_, button, options)
 
 	button.Count:SetPoint("BOTTOMRIGHT", button, "BOTTOMRIGHT", 1, 0)
 	button.Count:SetJustifyH("RIGHT")
-	button.Count:SetFont(C.font.auras_font, C.font.auras_font_size / Mult, C.font.auras_font_style)
+	button.Count:SetFont(C.font.auras_font, C.font.auras_font_size, C.font.auras_font_style)
 	button.Count:SetShadowOffset(C.font.auras_font_shadow and 1 or 0, C.font.auras_font_shadow and -1 or 0)
 
 	if C.aura.show_spiral then
