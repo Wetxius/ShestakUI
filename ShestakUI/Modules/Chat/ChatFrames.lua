@@ -212,18 +212,15 @@ local function SetupChat()
 	else
 		var = 0
 	end
-	ChatTypeInfo.SAY.sticky = var
-	ChatTypeInfo.PARTY.sticky = var
-	ChatTypeInfo.PARTY_LEADER.sticky = var
-	ChatTypeInfo.GUILD.sticky = var
-	ChatTypeInfo.OFFICER.sticky = var
-	ChatTypeInfo.RAID.sticky = var
-	ChatTypeInfo.RAID_WARNING.sticky = var
-	ChatTypeInfo.INSTANCE_CHAT.sticky = var
-	ChatTypeInfo.INSTANCE_CHAT_LEADER.sticky = var
-	ChatTypeInfo.WHISPER.sticky = var
-	ChatTypeInfo.BN_WHISPER.sticky = var
-	ChatTypeInfo.CHANNEL.sticky = var
+	-- Only write where the value differs: Blizzard reads ChatTypeInfo[type].sticky after every send from the chat box,
+	-- so each slot written here taints the send and a protected command typed next (/ginvite) is blocked (issue #18)
+	for _, chatType in ipairs({"SAY", "PARTY", "PARTY_LEADER", "GUILD", "OFFICER", "RAID", "RAID_WARNING",
+		"INSTANCE_CHAT", "INSTANCE_CHAT_LEADER", "WHISPER", "BN_WHISPER", "CHANNEL"}) do
+		local info = ChatTypeInfo[chatType]
+		if info.sticky ~= var then
+			info.sticky = var
+		end
+	end
 end
 
 local function SetupChatPosAndFont()
