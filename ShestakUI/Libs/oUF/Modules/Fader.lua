@@ -103,7 +103,7 @@ local function UpdateAlpha(obj)
 	end
 
 	obj:SetAlpha(alpha)
-	obj:SetScript("OnEnter", function(self) self:SetAlpha(1) UnitFrame_OnEnter(obj) end)
+	obj:SetScript("OnEnter", function(self) self:SetAlpha(1) T.UnitFrame_OnEnter(self) end)
 	obj:SetScript("OnLeave", function(self) self:SetAlpha(alpha) UnitFrame_OnLeave(obj) end)
 end
 
