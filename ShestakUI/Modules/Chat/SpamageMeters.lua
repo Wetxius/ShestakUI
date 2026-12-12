@@ -26,7 +26,7 @@ local firstLines = {
 }
 
 local nextLines = {
-	"^(%d+)\. (.*)$",										-- Recount, Details! and Skada
+	"^(%d+)%. (.*)$",										-- Recount, Details! and Skada
 	"^(.*)   (.*)$",										-- Additional Skada
 	"^[+-]%d+.%d",											-- Numeration deathlog details
 	"^(%d+). (.*):(.*)(%d+)(.*)(%d+)%%(.*)%((%d+)%)$"		-- TinyDPS
