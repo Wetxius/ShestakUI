@@ -38,9 +38,9 @@ local function OnEvent(self, event, arg1)
 
 	if event == "LEARNED_SPELL_IN_SKILL_LINE" and self.icon:GetTexture() then
 		self:UnregisterAllEvents()
-		self:RegisterEvent("UNIT_AURA")
-		self:RegisterEvent("UNIT_ENTERED_VEHICLE")
-		self:RegisterEvent("UNIT_EXITED_VEHICLE")
+		self:RegisterUnitEvent("UNIT_AURA", "player")
+		self:RegisterUnitEvent("UNIT_ENTERED_VEHICLE", "player")
+		self:RegisterUnitEvent("UNIT_EXITED_VEHICLE", "player")
 
 		if group.combat then
 			self:RegisterEvent("PLAYER_REGEN_ENABLED")
@@ -53,7 +53,7 @@ local function OnEvent(self, event, arg1)
 	end
 
 	if group.mainhand or group.offhand then
-		self:RegisterEvent("UNIT_INVENTORY_CHANGED")
+		self:RegisterUnitEvent("UNIT_INVENTORY_CHANGED", "player")
 	end
 
 	local role = group.role
@@ -150,13 +150,13 @@ for i = 1, #tab do
 
 	frame:Hide()
 
-	frame:RegisterEvent("UNIT_AURA")
+	frame:RegisterUnitEvent("UNIT_AURA", "player")
 	frame:RegisterEvent("PLAYER_LOGIN")
 	frame:RegisterEvent("PLAYER_REGEN_ENABLED")
 	frame:RegisterEvent("PLAYER_REGEN_DISABLED")
 	frame:RegisterEvent("ZONE_CHANGED_NEW_AREA")
-	frame:RegisterEvent("UNIT_ENTERED_VEHICLE")
-	frame:RegisterEvent("UNIT_EXITED_VEHICLE")
+	frame:RegisterUnitEvent("UNIT_ENTERED_VEHICLE", "player")
+	frame:RegisterUnitEvent("UNIT_EXITED_VEHICLE", "player")
 	frame:SetScript("OnEvent", OnEvent)
 	frame:SetScript("OnUpdate", function(self)
 		if not self.icon:GetTexture() then
