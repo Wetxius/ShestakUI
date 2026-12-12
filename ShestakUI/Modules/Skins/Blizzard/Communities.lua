@@ -395,6 +395,7 @@ local function LoadSkin()
 
 	-- Member List
 	CommunitiesFrame.MemberList:StripTextures()
+	CommunitiesFrame.MemberList.WatermarkFrame:SetAlpha(0)
 	CommunitiesFrame.MemberList.ColumnDisplay:StripTextures()
 	CommunitiesFrame.MemberList.ShowOfflineButton:SetSize(25, 25)
 	CommunitiesFrame.MemberList.ShowOfflineButton:SetPoint("BOTTOMLEFT", CommunitiesFrame.MemberList, "TOPLEFT", -3, 26)
