@@ -733,7 +733,7 @@ function Stuffing:SearchUpdate(str)
 					end
 				end
 
-				if not isBoA and not string.find(string.lower(b.name), str) and not string.find(string.lower(setName), str) and not string.find(string.lower(class), str) and not string.find(string.lower(subclass), str) and not string.find(string.lower(equipSlot), str) and not string.find(string.lower(bindType), str) then
+				if not isBoA and not string.find(string.lower(b.name), str, 1, true) and not string.find(string.lower(setName), str, 1, true) and not string.find(string.lower(class), str, 1, true) and not string.find(string.lower(subclass), str, 1, true) and not string.find(string.lower(equipSlot), str, 1, true) and not string.find(string.lower(bindType), str, 1, true) then
 					if IsItemUnusable(b.name) or minLevel > T.level then
 						_G[b.frame:GetName().."IconTexture"]:SetVertexColor(0.5, 0.5, 0.5)
 					end
