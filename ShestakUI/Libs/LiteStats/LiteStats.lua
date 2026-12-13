@@ -1774,7 +1774,10 @@ if gold.enabled then
 									C_Container.UseContainerItem(bag, slot)
 								else
 									C_Timer.After(numItem/8, function()
-										C_Container.UseContainerItem(bag, slot)
+										-- Vendor closed or slot changed: UseContainerItem would use/equip the item instead of selling it
+										if MerchantFrame:IsShown() and C_Container.GetContainerItemLink(bag, slot) == link then
+											C_Container.UseContainerItem(bag, slot)
+										end
 									end)
 								end
 							end
