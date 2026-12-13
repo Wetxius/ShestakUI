@@ -185,6 +185,11 @@ local function LoadSkin()
 		mask:Hide()
 		overlay:Hide()
 
+		local mask = icon:GetMaskTexture(1)
+		if mask then
+			mask:Hide()
+		end
+
 		local outOfRange = container.OutOfRange
 		if outOfRange then
 			outOfRange:SetColorTexture(0.8, 0.1, 0.1, 0.3)
