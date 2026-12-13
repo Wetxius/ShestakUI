@@ -61,6 +61,7 @@ local function LoadSkin()
 	-- Regular scroll bar
 	T.SkinScrollBar(MacroFrame.MacroSelector.ScrollBar)
 	T.SkinScrollBar(MacroFrameScrollFrame.ScrollBar)
+	MacroFrameScrollFrame.ScrollBar:SetMovePoint(5)
 
 	-- Big icon
 	MacroFrameSelectedMacroButton:StripTextures()
