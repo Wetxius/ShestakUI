@@ -3,6 +3,7 @@ local T, C, L = unpack(ShestakUI)
 ----------------------------------------------------------------------------------------
 --	Alt+Click to buy a stack
 ----------------------------------------------------------------------------------------
+local numStack = 20
 hooksecurefunc("MerchantItemButton_OnModifiedClick", function(self)
 	if IsAltKeyDown() then
 		local id = self:GetID()
@@ -15,7 +16,9 @@ hooksecurefunc("MerchantItemButton_OnModifiedClick", function(self)
 			if info and info.numAvailable > -1 then
 				BuyMerchantItem(id, info.numAvailable)
 			else
-				BuyMerchantItem(id, GetMerchantItemMaxStack(id))
+				local stack = GetMerchantItemMaxStack(id)
+				if stack and stack > numStack then stack = numStack end
+				BuyMerchantItem(id, stack)
 			end
 		end
 	end
