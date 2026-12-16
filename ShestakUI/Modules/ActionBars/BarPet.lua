@@ -48,7 +48,11 @@ bar:SetScript("OnEvent", function(self, event)
 			self:SetAttribute("addchild", button)
 		end
 		RegisterStateDriver(self, "visibility", "[pet,novehicleui,nopossessbar,nopetbattle] show; hide")
-		hooksecurefunc(PetActionBar, "Update", T.PetBarUpdate)
+		-- PLAYER_ENTERING_WORLD fires on every loading screen; hook only once or the hooks pile up
+		if not self.updateHooked then
+			hooksecurefunc(PetActionBar, "Update", T.PetBarUpdate)
+			self.updateHooked = true
+		end
 		C_Timer.After(1, function()
 			-- Fix range color and keybind
 			PetActionBar:UnregisterAllEvents() -- wait for properly update than disable
