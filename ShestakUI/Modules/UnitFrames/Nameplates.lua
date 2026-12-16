@@ -552,6 +552,10 @@ local function threatColor(self, forced)
 	end
 end
 
+local function threatColorEvent(self)
+	threatColor(self)
+end
+
 -- Low health border for enemy player and mobs
 local low_health_player = C_CurveUtil.CreateColorCurve()
 low_health_player:SetType(Enum.LuaCurveType.Step)
@@ -727,7 +731,6 @@ local function callback(self, _, unit)
 end
 
 local function style(self, unit)
-	local main = self
 	self.__unit = unit
 
 	self:ClearAllPoints()
@@ -929,14 +932,11 @@ local function style(self, unit)
 	end
 
 	-- Health color
-	self.Health:RegisterEvent("PLAYER_REGEN_DISABLED")
-	self.Health:RegisterEvent("PLAYER_REGEN_ENABLED")
-	self.Health:RegisterEvent("UNIT_THREAT_SITUATION_UPDATE")
-	self.Health:RegisterEvent("UNIT_THREAT_LIST_UPDATE")
-
-	self.Health:SetScript("OnEvent", function()
-		threatColor(main)
-	end)
+	-- Threat events are registered through oUF so each plate only gets them for its own unit
+	self:RegisterEvent("PLAYER_REGEN_DISABLED", threatColorEvent, true)
+	self:RegisterEvent("PLAYER_REGEN_ENABLED", threatColorEvent, true)
+	self:RegisterEvent("UNIT_THREAT_SITUATION_UPDATE", threatColorEvent)
+	self:RegisterEvent("UNIT_THREAT_LIST_UPDATE", threatColorEvent)
 
 	self.Health.PostUpdate = HealthPostUpdate
 	self.Health.PostUpdateColor = HealthPostUpdateColor
