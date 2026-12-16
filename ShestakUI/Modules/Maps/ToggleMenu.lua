@@ -53,28 +53,27 @@ C["togglemainmenu"] = {
 	{
 		["text"] = "Test UI",
 		["function"] = function()
-			if C.raidcooldown.enable == true then
+			if SlashCmdList.RaidCD then
 				SlashCmdList.RaidCD()
 			end
-			if C.enemycooldown.enable == true then
+			if SlashCmdList.EnemyCD then
 				SlashCmdList.EnemyCD()
 			end
-			if C.pulsecooldown.enable == true then
+			if SlashCmdList.PulseCD then
 				SlashCmdList.PulseCD()
 			end
-			if C.unitframe.enable == true then
+			if SlashCmdList.TEST_UF then
 				SlashCmdList.TEST_UF()
 			end
-			if C.loot.rolllootframe == true then
+			if SlashCmdList.TESTROLL then
 				SlashCmdList.TESTROLL()
 			end
-			if C.threat.enable == true then
+			if SlashCmdList.alThreat then
 				SlashCmdList.alThreat()
 			end
 			SlashCmdList.DBMTEST()
 			SlashCmdList.TEST_EXTRABUTTON()
 			SlashCmdList.TEST_ACHIEVEMENT()
-			--SlashCmdList.GRIDONSCREEN()
 		end
 	},
 }
