@@ -63,17 +63,6 @@ hooksecurefunc(BuffFrame.AuraContainer, "UpdateGridLayout", function(_, auras)
 		aura:SetTemplate("Default")
 
 		aura.TempEnchantBorder:SetAlpha(0)
-		hooksecurefunc(aura.TempEnchantBorder, "Show", function()
-			aura:SetBackdropBorderColor(0.6, 0.1, 0.6)
-		end)
-
-		hooksecurefunc(aura.TempEnchantBorder, "Hide", function()
-			if C.aura.classcolor_border == true then
-				aura:SetBackdropBorderColor(unpack(C.media.classborder_color))
-			else
-				aura:SetBackdropBorderColor(unpack(C.media.border_color))
-			end
-		end)
 
 		aura:ClearAllPoints()
 		if (index > 1) and (mod(index, rowbuffs) == 1) then
@@ -99,6 +88,19 @@ hooksecurefunc(BuffFrame.AuraContainer, "UpdateGridLayout", function(_, auras)
 		duration:SetShadowOffset(C.font.auras_font_shadow and 1 or 0, C.font.auras_font_shadow and -1 or 0)
 
 		if not aura.hook then
+			-- UpdateGridLayout runs again on Edit Mode layout updates, so hook only once
+			hooksecurefunc(aura.TempEnchantBorder, "Show", function()
+				aura:SetBackdropBorderColor(0.6, 0.1, 0.6)
+			end)
+
+			hooksecurefunc(aura.TempEnchantBorder, "Hide", function()
+				if C.aura.classcolor_border == true then
+					aura:SetBackdropBorderColor(unpack(C.media.classborder_color))
+				else
+					aura:SetBackdropBorderColor(unpack(C.media.border_color))
+				end
+			end)
+
 			hooksecurefunc(aura, "UpdateDuration", function(aura, timeLeft)
 				UpdateDuration(aura, timeLeft)
 			end)
