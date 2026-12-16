@@ -1012,7 +1012,7 @@ end
 
 T.UpdateThreat = function(self, unit, status, color)
 	local parent = self:GetParent()
-	local badunit = not unit or parent.unit ~= unit
+	local badunit = not unit or parent.__unit ~= unit
 
 	if not badunit and color and status and status > 1 then
 		parent.backdrop:SetBackdropBorderColor(color:GetRGB())
