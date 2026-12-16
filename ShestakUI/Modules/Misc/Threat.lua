@@ -146,7 +146,7 @@ end
 local addon = CreateFrame("Frame")
 addon:SetScript("OnEvent", OnEvent)
 addon:RegisterEvent("PLAYER_TARGET_CHANGED")
-addon:RegisterEvent("UNIT_THREAT_LIST_UPDATE")
+addon:RegisterUnitEvent("UNIT_THREAT_LIST_UPDATE", "target") -- the meter shows threat on the target only
 addon:RegisterEvent("PLAYER_REGEN_ENABLED")
 
 SlashCmdList.alThreat = function()
