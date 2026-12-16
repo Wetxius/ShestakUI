@@ -211,6 +211,20 @@ local LockCheck = function(i)
 	end
 end
 
+-- Mouse on the toggle bars follows the lock state, which only changes on click (out of combat)
+local UpdateLockMouse = function()
+	if InCombatLockdown() then return end
+	if ShestakUISettingsPerChar.BarsLocked == true then
+		for i = 1, 4 do
+			ToggleBar[i]:EnableMouse(false)
+		end
+	elseif ShestakUISettingsPerChar.BarsLocked == false then
+		for i = 1, 4 do
+			ToggleBar[i]:EnableMouse(true)
+		end
+	end
+end
+
 for i = 1, 5 do
 	ToggleBar[i] = CreateFrame("Frame", "ToggleBar"..i, ToggleBar)
 	ToggleBar[i]:EnableMouse(true)
@@ -300,9 +314,13 @@ for i = 1, 5 do
 			end
 
 			LockCheck(i)
+			UpdateLockMouse()
 			ToggleBar[i]:GetScript("OnEnter")(ToggleBar[i])
 		end)
-		ToggleBar[i]:SetScript("OnEvent", function() LockCheck(i) end)
+		ToggleBar[i]:SetScript("OnEvent", function()
+			LockCheck(i)
+			UpdateLockMouse()
+		end)
 	end
 
 	if i == 3 or i == 4 then
@@ -391,19 +409,6 @@ for i = 1, 5 do
 		end
 		if i == 5 then
 			GameTooltip:Hide()
-		end
-	end)
-
-	ToggleBar[i]:SetScript("OnUpdate", function()
-		if InCombatLockdown() then return end
-		if ShestakUISettingsPerChar.BarsLocked == true then
-			for i = 1, 4 do
-				ToggleBar[i]:EnableMouse(false)
-			end
-		elseif ShestakUISettingsPerChar.BarsLocked == false then
-			for i = 1, 4 do
-				ToggleBar[i]:EnableMouse(true)
-			end
 		end
 	end)
 end
