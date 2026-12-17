@@ -278,6 +278,23 @@ local function LoadHouseListSkin()
 	T.SkinFrame(frame)
 
 	T.SkinScrollBar(frame.ScrollBar)
+
+	hooksecurefunc(HouseListFrame.ScrollBox, "Update", function(frame)
+		for _, child in next, {frame.ScrollTarget:GetChildren()} do
+			if child and not child.isSkinned then
+				child:CreateBackdrop("Overlay")
+				child.backdrop:SetPoint("TOPLEFT", child, 2, -1)
+				child.backdrop:SetPoint("BOTTOMRIGHT", child, 2, -2)
+				child.backdrop.overlay:SetVertexColor(0.12, 0.12, 0.12, 1)
+
+				child.Background:Hide()
+				child.PlusMinusBack:SetAlpha(0)
+				child.VisitHouseButton:SkinButton()
+
+				child.isSkinned = true
+			end
+		end
+	end)
 end
 
 T.SkinFuncs["Blizzard_HouseList"] = LoadHouseListSkin
