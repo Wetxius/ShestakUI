@@ -173,9 +173,7 @@ local function FindCheapestItem()
 		for slot = 1, C_Container.GetContainerNumSlots(bag) do
 			local info = C_Container.GetContainerItemInfo(bag, slot)
 			if info and info.itemID then
-				local itemLocation = ItemLocation:CreateFromBagAndSlot(bag, slot)
-				local isBound = C_Item.IsBound(itemLocation)
-				if isBound then
+				if info.isBound or info.quality == 0 then
 					local itemName, itemLink, _, _, _, _, _, _, _, _, sellPrice = C_Item.GetItemInfo(info.itemID)
 					if sellPrice and sellPrice > 0 then
 						local totalValue = sellPrice * (info.stackCount or 1)

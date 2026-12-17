@@ -1806,17 +1806,17 @@ function Stuffing.Menu(self, level)
 	end
 	UIDropDownMenu_AddButton(info, level)
 
-	-- TODO: need more testing
-	-- wipe(info)
-	-- info.text = HOUSING_DECOR_STORAGE_ITEM_DESTROY
-	-- info.notCheckable = 1
-	-- info.func = function()
-		-- if InCombatLockdown() then
-			-- print("|cffffff00"..ERR_NOT_IN_COMBAT.."|r") return
-		-- end
-		-- SlashCmdList.CHEAPDESTROY()
-	-- end
-	-- UIDropDownMenu_AddButton(info, level)
+	-- Destroy cheapest item
+	wipe(info)
+	info.text = HOUSING_DECOR_STORAGE_ITEM_DESTROY
+	info.notCheckable = 1
+	info.func = function()
+		if InCombatLockdown() then
+			print("|cffffff00"..ERR_NOT_IN_COMBAT.."|r") return
+		end
+		SlashCmdList.CHEAPDESTROY()
+	end
+	UIDropDownMenu_AddButton(info, level)
 
 	wipe(info)
 	info.text = L_BAG_SHOW_BAGS
