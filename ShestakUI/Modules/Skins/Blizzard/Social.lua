@@ -14,7 +14,6 @@ local function LoadSkin()
 		FriendsTabHeader,
 		AddFriendFrame,
 		FriendsFriendsFrame,
-		FriendsFrameInset,
 		FriendsFrameBattlenetFrame,
 		BattleTagInviteFrame,
 		QuickJoinRoleSelectionFrame,
@@ -56,8 +55,6 @@ local function LoadSkin()
 		QuickJoinFrame.JoinQueueButton,
 		QuickJoinRoleSelectionFrame.AcceptButton,
 		QuickJoinRoleSelectionFrame.CancelButton,
-		-- SocialUIFrame.BattleNetBroadcastFrame.CancelButton,
-		-- SocialUIFrame.BattleNetBroadcastFrame.UpdateButton,
 		RecruitAFriendFrame.RewardClaiming.ClaimOrViewRewardButton,
 		RecruitAFriendFrame.RecruitmentButton,
 		RecruitAFriendFrame.SplashFrame.OKButton,
@@ -66,13 +63,10 @@ local function LoadSkin()
 		FriendsFriendsFrame.CloseButton,
 		AddFriendInfoFrame.OkayButton,
 		SocialUIFrame.IgnoreListFrame.BlockButton,
-		SocialUIFrame.IgnoreListFrame.UnblockButton
+		SocialUIFrame.IgnoreListFrame.UnblockButton,
+		FriendsFrameBattlenetFrame.ContactsMenuButton,
+		FriendsFrame.IgnoreListWindow.UnignorePlayerButton
 	}
-
-	if not T.newPatch then
-		tinsert(buttons, SocialUIFrame.BattleNetBroadcastFrame.CancelButton)
-		tinsert(buttons, SocialUIFrame.BattleNetBroadcastFrame.UpdateButton)
-	end
 
 	for i = 1, #buttons do
 		local button = buttons[i]
@@ -87,7 +81,10 @@ local function LoadSkin()
 		QuickJoinFrame.ScrollBar,
 		RecruitAFriendFrame.RecruitList.ScrollBar,
 		FriendsFriendsFrame.ScrollBar,
-		SocialUIFrame.IgnoreListFrame.ScrollBar
+		SocialUIFrame.IgnoreListFrame.ScrollBar,
+		RecentAlliesFrame.List.ScrollBar,
+		FriendsFrame.IgnoreListWindow.ScrollBar,
+		WhoFrame.ScrollBar
 	}
 
 	for i = 1, #scrollbars do
@@ -168,6 +165,7 @@ local function LoadSkin()
 
 	-- Ignore
 	T.SkinFrame(SocialUIFrame.IgnoreListFrame)
+	T.SkinFrame(FriendsFrame.IgnoreListWindow)
 
 	-- Recruit a Friend
 	local SplashFrame = RecruitAFriendFrame.SplashFrame
@@ -185,6 +183,7 @@ local function LoadSkin()
 
 	SplashFrame.Background:Hide()
 	SplashFrame.PictureFrame:Hide()
+	RecruitAFriendFrame.RewardClaiming.Background:Hide()
 
 	SplashFrame.Bracket_TopLeft:Hide()
 	SplashFrame.Bracket_TopRight:Hide()
@@ -198,16 +197,19 @@ local function LoadSkin()
 	RecruitAFriendRewardsFrame:SetTemplate("Transparent")
 	T.SkinCloseButton(RecruitAFriendRewardsFrame.CloseButton)
 
-	RecruitAFriendRewardsFrame:HookScript("OnShow", function(self)
-		for i = 1, self:GetNumChildren() do
-			local child = select(i, self:GetChildren())
-			local button = child and child.Button
-			if button and not button.styled then
-				button.Icon:SkinIcon()
+	RecruitAFriendRewardsFrame.Background:SetAlpha(0)
+	RecruitAFriendRewardsFrame.Watermark:SetAlpha(0)
+	hooksecurefunc(RecruitAFriendRewardsFrame, "UpdateRewards", function(self)
+		for reward in self.rewardPool:EnumerateActive() do
+			local button = reward.Button
+			if button then
 				button.IconBorder:SetAlpha(0)
-				button:StyleButton(true, 0)
+				if not button.styled then
+					button.Icon:SkinIcon()
+					button:StyleButton(true, 0)
 
-				button.styled = true
+					button.styled = true
+				end
 			end
 		end
 	end)
@@ -332,6 +334,33 @@ local function LoadSkin()
 
 	for _, tab in next, {FriendsTabHeader.TabSystem:GetChildren()} do
 		tab:StripTextures()
+	end
+
+	-- WhoFrame
+	if WhoFrameColumnHeader1 then
+		WhoFrameColumnHeader1:StripTextures()
+		WhoFrameColumnHeader2:StripTextures()
+		WhoFrameColumnHeader3:StripTextures()
+		WhoFrameColumnHeader4:StripTextures()
+		WhoFrameListInset:StripTextures()
+
+		T.SkinDropDownBox(WhoFrameDropdown, 150)
+		WhoFrameColumnHeader2:SetHeight(20)
+
+		WhoFrameWhoButton:SetPoint("RIGHT", WhoFrameAddFriendButton, "LEFT", -3, 0)
+		WhoFrameAddFriendButton:SetPoint("RIGHT", WhoFrameGroupInviteButton, "LEFT", -3, 0)
+		WhoFrameGroupInviteButton:SetPoint("BOTTOMRIGHT", WhoFrame, "BOTTOMRIGHT", -4, 4)
+		FriendsFrameAddFriendButton:SetPoint("BOTTOMLEFT", FriendsFrame, "BOTTOMLEFT", 4, 4)
+		FriendsFrameSendMessageButton:SetPoint("BOTTOMRIGHT", FriendsFrame, "BOTTOMRIGHT", -4, 4)
+
+		WhoFrameWhoButton:SetSize(WhoFrameWhoButton:GetWidth() + 7, WhoFrameWhoButton:GetHeight())
+		WhoFrameAddFriendButton:SetSize(WhoFrameAddFriendButton:GetWidth() - 4, WhoFrameAddFriendButton:GetHeight())
+		WhoFrameGroupInviteButton:SetSize(WhoFrameGroupInviteButton:GetWidth() - 4, WhoFrameGroupInviteButton:GetHeight())
+		T.SkinEditBox(WhoFrameEditBox, WhoFrameEditBox:GetWidth() + 30, WhoFrameEditBox:GetHeight() - 15)
+		WhoFrameEditBox:SetPoint("BOTTOM", WhoFrame, "BOTTOM", 0, 31)
+		WhoFrameEditBox.backdrop:SetOutside(nil, 2, -2)
+
+		FriendsFrameBattlenetFrame.ContactsMenuButton:SetSize(23, 23)
 	end
 end
 
