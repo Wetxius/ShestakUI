@@ -121,7 +121,7 @@ button2:SetScript("OnClick", openAllCash)
 button2:SetScript("OnEnter", function()
 	if not total_cash then
 		total_cash = 0
-		for index = 0, GetInboxNumItems() do
+		for index = 1, GetInboxNumItems() do
 			local _, _, _, _, money = GetInboxHeaderInfo(index)
 			total_cash = total_cash + money
 		end

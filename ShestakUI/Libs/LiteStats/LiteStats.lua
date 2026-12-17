@@ -879,9 +879,6 @@ if guild.enabled then
 			if self.hovered then
 				self:GetScript("OnEnter")(self)
 			end
-			if IsInGuild() then
-				BuildGuildTable()
-			end
 		end,
 		OnUpdate = function(self, u)
 			if IsInGuild() then
@@ -911,6 +908,7 @@ if guild.enabled then
 				self:GetScript("OnEnter")(self)
 			elseif b == "RightButton" and IsInGuild() then
 				HideTT(self)
+				BuildGuildTable()
 
 				local grouped
 				local menuCountWhispers = 0
