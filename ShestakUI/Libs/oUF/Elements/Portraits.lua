@@ -45,6 +45,7 @@ local function Update(self, event, unit)
 		if(element:IsObjectType('PlayerModel')) then
 			element:ClearModel()
 			if(not isAvailable) then
+				element.Icon:Hide()
 				element:SetCamDistanceScale(0.25)
 				element:SetPortraitZoom(0)
 				element:SetPosition(0, 0, 0.25)
