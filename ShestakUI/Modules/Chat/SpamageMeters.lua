@@ -106,27 +106,74 @@ local function FilterLine(event, source, message)
 	return false, false, nil
 end
 
-local SetHyperlink = _G.ItemRefTooltip.SetHyperlink
-function _G.ItemRefTooltip:SetHyperlink(link, ...)
-	if link and (strsub(link, 1, 4) == "spam") then
-		local _, id = strsplit(":", link)
-		local meterID = tonumber(id)
-		ItemRefTooltip:ClearLines()
-		ItemRefTooltip:AddLine(meters[meterID].title)
-		ItemRefTooltip:AddLine(string.format(BY_SOURCE..": %s", meters[meterID].source))
-		for _, v in ipairs(meters[meterID].data) do
-			local left, right = v:match("^(.*)  (.*)$")
-			if left and right then
-				ItemRefTooltip:AddDoubleLine(left, right, 1, 1, 1, 1, 1, 1)
-			else
-				ItemRefTooltip:AddLine(v, 1, 1, 1)
-			end
-		end
-		ItemRefTooltip:Show()
+-- The report opens in its own tooltip. Filling ItemRefTooltip or replacing its SetHyperlink from an addon
+-- taints link clicks, then Blizzard's ItemRefSetHyperlink fails on secret values in instances.
+local reportTip
+local function GetReportTooltip()
+	if reportTip then return reportTip end
+
+	reportTip = CreateFrame("GameTooltip", "ShestakUISpamageMetersTooltip", UIParent, "GameTooltipTemplate")
+	reportTip:SetPoint("BOTTOM", UIParent, "BOTTOM", 0, 80)
+	reportTip:EnableMouse(true)
+	reportTip:SetMovable(true)
+	reportTip:SetClampedToScreen(true)
+	reportTip:RegisterForDrag("LeftButton")
+	reportTip:SetScript("OnDragStart", function(self) self:StartMoving() end)
+	reportTip:SetScript("OnDragStop", function(self) self:StopMovingOrSizing() end)
+	reportTip.NineSlice:SetAlpha(0)
+
+	local bg = CreateFrame("Frame", nil, reportTip)
+	bg:SetPoint("TOPLEFT")
+	bg:SetPoint("BOTTOMRIGHT")
+	bg:SetFrameLevel(math.max(reportTip:GetFrameLevel() - 1, 0))
+	bg:SetTemplate("Transparent")
+
+	local close = CreateFrame("Button", nil, reportTip)
+	close:SetScript("OnClick", function() reportTip:Hide() end)
+	T.SkinCloseButton(close)
+
+	table.insert(UISpecialFrames, reportTip:GetName())
+
+	return reportTip
+end
+
+local function ShowReport(meterID)
+	local meter = meterID and meters[meterID]
+	if not meter then return end
+
+	local tip = GetReportTooltip()
+	if tip:IsShown() and tip.meterID == meterID then
+		tip:Hide()
 		return
 	end
 
-	SetHyperlink(self, link, ...)
+	tip:SetOwner(UIParent, "ANCHOR_PRESERVE")
+	tip:AddLine(meter.title)
+	tip:AddLine(string.format(BY_SOURCE..": %s", meter.source))
+	for _, v in ipairs(meter.data) do
+		local left, right = v:match("^(.*)  (.*)$")
+		if left and right then
+			tip:AddDoubleLine(left, right, 1, 1, 1, 1, 1, 1)
+		else
+			tip:AddLine(v, 1, 1, 1)
+		end
+	end
+	tip.meterID = meterID
+	tip:Show()
+	tip:SetPadding(16, 0)
+end
+
+if not LinkUtil.IsLinkHandlerRegistered("spam") then
+	LinkUtil.RegisterLinkHandler("spam", function(link)
+		-- Modified clicks (e.g. Shift-click to insert into chat) keep Blizzard's default handling
+		if IsModifiedClick() then
+			return LinkProcessorResponse.Unhandled
+		end
+
+		local _, id = strsplit(":", link)
+		ShowReport(tonumber(id))
+		return LinkProcessorResponse.Handled
+	end)
 end
 
 local function ParseChatEvent(_, event, message, sender, ...)
