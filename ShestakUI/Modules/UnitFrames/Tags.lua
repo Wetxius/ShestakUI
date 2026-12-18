@@ -41,7 +41,7 @@ oUF.Tags.Events["DiffColor"] = "UNIT_LEVEL"
 oUF.Tags.Methods["PetNameColor"] = function()
 	return string.format("|cff%02x%02x%02x", T.color.r * 255, T.color.g * 255, T.color.b * 255)
 end
-oUF.Tags.Events["PetNameColor"] = "UNIT_POWER_UPDATE"
+oUF.Tags.Events["PetNameColor"] = "UNIT_NAME_UPDATE"
 
 oUF.Tags.Methods["GetNameColor"] = function(unit)
 	local reaction = UnitReaction(unit, "player")
@@ -55,7 +55,7 @@ oUF.Tags.Methods["GetNameColor"] = function(unit)
 		return string.format("|cff%02x%02x%02x", r * 255, g * 255, b * 255)
 	end
 end
-oUF.Tags.Events["GetNameColor"] = "UNIT_POWER_UPDATE UNIT_FLAGS"
+oUF.Tags.Events["GetNameColor"] = "UNIT_FACTION UNIT_FLAGS"
 
 oUF.Tags.Methods["NameArena"] = function(unit)
 	local name = UnitName(unit)
@@ -151,7 +151,7 @@ oUF.Tags.Methods["NameplateNameColor"] = function(unit)
 		return string.format("|cff%02x%02x%02x", r * 255, g * 255, b * 255)
 	end
 end
-oUF.Tags.Events["NameplateNameColor"] = "UNIT_POWER_UPDATE UNIT_FLAGS"
+oUF.Tags.Events["NameplateNameColor"] = "UNIT_FACTION UNIT_FLAGS"
 
 oUF.Tags.Methods["NameplateNameShort"] = function(unit)
 	local name = UnitName(unit)
