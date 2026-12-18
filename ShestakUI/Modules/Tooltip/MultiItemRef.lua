@@ -80,3 +80,16 @@ function _G.ItemRefTooltip:SetHyperlink(link, ...)
 
 	SetHyperlink(self, link, ...)
 end
+
+-- Blizzard's version does math on the tooltip's position to make room for the close button.
+-- That position can be a secret value, then it fails because SetHyperlink above is our code.
+function _G.ItemRefTooltip:ItemRefSetHyperlink(link)
+	self:SetPadding(0, 0)
+	self:SetHyperlink(link)
+
+	local title = self:GetLeftLine(1)
+	local right, left = title and title:GetRight(), self.CloseButton:GetLeft()
+	if T.IsSecretValue(right) or T.IsSecretValue(left) or (right and left and right > left) then
+		self:SetPadding(16, 0)
+	end
+end
