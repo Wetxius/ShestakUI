@@ -40,15 +40,19 @@ for _, event in next, {
 	end)
 end
 
-local SetHyperlink = _G.ItemRefTooltip.SetHyperlink
-function _G.ItemRefTooltip:SetHyperlink(link, ...)
-	if link and (strsub(link, 1, 3) == "url") then
+-- Handle the link through Blizzard's link handler API. Replacing ItemRefTooltip.SetHyperlink taints
+-- every link click, then Blizzard's ItemRefSetHyperlink fails on secret values in instances.
+if not LinkUtil.IsLinkHandlerRegistered("url") then
+	LinkUtil.RegisterLinkHandler("url", function(link)
+		-- Modified clicks (e.g. Shift-click to insert into chat) keep Blizzard's default handling
+		if IsModifiedClick() then
+			return LinkProcessorResponse.Unhandled
+		end
+
 		local editbox = ChatFrameUtil.ChooseBoxForSend()
 		ChatFrameUtil.ActivateChat(editbox)
 		editbox:Insert(string.sub(link, 5))
 		editbox:HighlightText()
-		return
-	end
-
-	SetHyperlink(self, link, ...)
+		return LinkProcessorResponse.Handled
+	end)
 end
