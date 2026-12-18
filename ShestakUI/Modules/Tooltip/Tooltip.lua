@@ -445,9 +445,9 @@ local OnTooltipSetUnit = function(self)
 		for i = 2, lines do
 			local line = _G["GameTooltipTextLeft"..i]
 			if not line or not line:GetText() or UnitIsBattlePetCompanion(unit) then return end
-			local text = line:GetText():lower()
+			local text = line:GetText()
 			if T.NotSecretValue(text) then
-				if level and text:find(LEVEL:lower()) then
+				if level and text:lower():find(LEVEL:lower()) then
 					line:SetFormattedText("|cff%02x%02x%02x%s%s|r %s", levelColor.r * 255, levelColor.g * 255, levelColor.b * 255, level, classification, creatureType or "")
 					local line2 = _G["GameTooltipTextLeft"..i+1]
 					local text2 = line2 and line2:GetText()
