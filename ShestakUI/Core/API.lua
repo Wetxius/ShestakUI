@@ -75,7 +75,7 @@ local function CreateOverlay(f)
 	local overlay = f:CreateTexture("$parentOverlay", "BORDER")
 	overlay:SetInside()
 	overlay:SetTexture(C.media.blank)
-	overlay:SetVertexColor(0.1, 0.1, 0.1, 1)
+	overlay:SetVertexColor(unpack(C.media.overlay_color))
 	f.overlay = overlay
 end
 
@@ -331,7 +331,7 @@ end
 T.SetOriginalBackdrop = function(self)
 	self:SetBackdropBorderColor(unpack(C.media.border_color))
 	if self.overlay then
-		self.overlay:SetVertexColor(0.1, 0.1, 0.1, 1)
+		self.overlay:SetVertexColor(unpack(C.media.overlay_color))
 	end
 	if self.colorText == "Text" then
 		self.Text:SetTextColor(NORMAL_FONT_COLOR.r, NORMAL_FONT_COLOR.g, NORMAL_FONT_COLOR.b)
@@ -1136,7 +1136,7 @@ function T.SkinExpandOrCollapse(f)
 	f:HookScript("OnLeave", function(self)
 		self.bg:SetBackdropBorderColor(unpack(C.media.border_color))
 		if self.bg.overlay then
-			self.bg.overlay:SetVertexColor(0.1, 0.1, 0.1, 1)
+			self.bg.overlay:SetVertexColor(unpack(C.media.overlay_color))
 		end
 	end)
 end

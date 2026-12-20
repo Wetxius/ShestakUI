@@ -118,7 +118,7 @@ local function LoadSkin()
 
 	frame.WardrobeCollection.TabContent:StripTextures()
 	frame.WardrobeCollection.TabContent:CreateBackdrop("Overlay")
-	frame.WardrobeCollection.TabContent.backdrop.overlay:SetVertexColor(0.13, 0.13, 0.13, 1)
+	frame.WardrobeCollection.TabContent.backdrop.overlay:SetVertexColor(unpack(C.media.overlay2_color))
 	frame.WardrobeCollection.TabContent.backdrop:SetPoint("TOPLEFT", 2, -10)
 	frame.WardrobeCollection.TabContent.backdrop:SetPoint("BOTTOMRIGHT", -4, 2)
 

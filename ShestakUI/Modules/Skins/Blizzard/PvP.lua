@@ -48,7 +48,7 @@ local function LoadSkin()
 				button.border.backdrop:SetBackdropBorderColor(1, 0.82, 0, 1)
 			else
 				button.backdrop:SetBackdropBorderColor(unpack(C.media.border_color))
-				button.backdrop.overlay:SetVertexColor(0.1, 0.1, 0.1, 1)
+				button.backdrop.overlay:SetVertexColor(unpack(C.media.overlay_color))
 				button.border.backdrop:SetBackdropBorderColor(unpack(C.media.border_color))
 			end
 		end

@@ -52,7 +52,7 @@ local function LoadSkin()
 				socket.overlay:SetVertexColor(color.r, color.g, color.b, 0.35)
 			else
 				socket:SetBackdropBorderColor(unpack(C.media.border_color))
-				socket.overlay:SetVertexColor(0.1, 0.1, 0.1, 1)
+				socket.overlay:SetVertexColor(unpack(C.media.overlay_color))
 			end
 		end
 	end)

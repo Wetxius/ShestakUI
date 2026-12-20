@@ -140,7 +140,7 @@ local function LoadSkinSanctum()
 
 				frame:CreateBackdrop("Overlay")
 				frame.backdrop:SetInside()
-				frame.backdrop.overlay:SetVertexColor(0.15, 0.15, 0.15, 1)
+				frame.backdrop.overlay:SetVertexColor(unpack(C.media.overlay2_color))
 
 				frame.Icon:SetPoint("TOPLEFT", 10, -10)
 				frame.Icon:SetSize(35, 35)

@@ -129,7 +129,7 @@ local function LoadSkin()
 	PlayerSpellsFrame.SpecFrame:CreateBackdrop("Overlay")
 	PlayerSpellsFrame.SpecFrame.backdrop:SetPoint("TOPLEFT", 2, -3)
 	PlayerSpellsFrame.SpecFrame.backdrop:SetPoint("BOTTOMRIGHT", -2, 1)
-	PlayerSpellsFrame.SpecFrame.backdrop.overlay:SetVertexColor(0.13, 0.13, 0.13, 1)
+	PlayerSpellsFrame.SpecFrame.backdrop.overlay:SetVertexColor(unpack(C.media.overlay2_color))
 	PlayerSpellsFrame.SpecFrame.Background:SetAlpha(0)
 	PlayerSpellsFrame.SpecFrame.BlackBG:SetAlpha(0)
 

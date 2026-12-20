@@ -268,7 +268,7 @@ local function SkinQuestIcons(_, block)
 		finder:HookScript("OnLeave", function(self)
 			self.b:SetBackdropBorderColor(unpack(C.media.border_color))
 			if self.b.overlay then
-				self.b.overlay:SetVertexColor(0.1, 0.1, 0.1, 1)
+				self.b.overlay:SetVertexColor(unpack(C.media.overlay_color))
 			end
 		end)
 
@@ -529,7 +529,7 @@ hooksecurefunc(ScenarioObjectiveTracker.ChallengeModeBlock, "Activate", function
 		block:CreateBackdrop("Overlay")
 		block.backdrop:SetPoint("TOPLEFT", block, 3, -3)
 		block.backdrop:SetPoint("BOTTOMRIGHT", block, -6, 3)
-		block.backdrop.overlay:SetVertexColor(0.12, 0.12, 0.12, 1)
+		block.backdrop.overlay:SetVertexColor(unpack(C.media.overlay2_color))
 
 		local bg = select(3, block:GetRegions())
 		bg:SetAlpha(0)

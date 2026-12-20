@@ -461,7 +461,7 @@ local function LoadSkin()
 			if button.ButtonText and not button.IsSkinned then
 				button:StripTextures()
 				button:CreateBackdrop("Overlay")
-				button.backdrop.overlay:SetVertexColor(0.13, 0.13, 0.13, 1)
+				button.backdrop.overlay:SetVertexColor(unpack(C.media.overlay2_color))
 				button:GetHighlightTexture():SetColorTexture(1, 1, 1, 0.2)
 				button.ButtonText:SetFont(C.media.normal_font, 16)
 				button.IsSkinned = true
@@ -486,7 +486,7 @@ local function LoadSkin()
 			if header.CollapseButton and not header.CollapseButton.styled then
 				header:StripTextures()
 				header:CreateBackdrop("Overlay")
-				header.backdrop.overlay:SetVertexColor(0.13, 0.13, 0.13, 1)
+				header.backdrop.overlay:SetVertexColor(unpack(C.media.overlay2_color))
 				header.backdrop:SetPoint("TOPLEFT", header.Background, -4, 0)
 				header.backdrop:SetPoint("BOTTOMRIGHT", header.Background, 0, 0)
 				header.Highlight:SetColorTexture(1, 1, 1, 0.2)

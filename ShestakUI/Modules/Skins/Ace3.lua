@@ -120,7 +120,7 @@ AceGUI.RegisterAsWidget = function(self, widget)
 		frame:HookScript("OnLeave", function()
 			frame.backdrop:SetBackdropBorderColor(unpack(C.media.border_color))
 			if frame.backdrop.overlay then
-				frame.backdrop.overlay:SetVertexColor(0.1, 0.1, 0.1, 1)
+				frame.backdrop.overlay:SetVertexColor(unpack(C.media.overlay_color))
 			end
 		end)
 	elseif TYPE == "Slider" then

@@ -285,7 +285,7 @@ local function LoadHouseListSkin()
 				child:CreateBackdrop("Overlay")
 				child.backdrop:SetPoint("TOPLEFT", child, 2, -1)
 				child.backdrop:SetPoint("BOTTOMRIGHT", child, 2, -2)
-				child.backdrop.overlay:SetVertexColor(0.12, 0.12, 0.12, 1)
+				child.backdrop.overlay:SetVertexColor(unpack(C.media.overlay2_color))
 
 				child.Background:Hide()
 				child.PlusMinusBack:SetAlpha(0)

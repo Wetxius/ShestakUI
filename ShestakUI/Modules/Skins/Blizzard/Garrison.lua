@@ -124,7 +124,7 @@ local function LoadSkin()
 			tab.backdrop.overlay:SetVertexColor(1 * 0.3, 0.82 * 0.3, 0, 1)
 		else
 			tab.backdrop:SetBackdropBorderColor(unpack(C.media.border_color))
-			tab.backdrop.overlay:SetVertexColor(0.1, 0.1, 0.1, 1)
+			tab.backdrop.overlay:SetVertexColor(unpack(C.media.overlay_color))
 		end
 	end)
 
@@ -265,7 +265,7 @@ local function LoadSkin()
 					follower.PortraitFrame.backdrop:SetBackdropBorderColor(1, 0.82, 0, 1)
 				else
 					follower.backdrop:SetBackdropBorderColor(unpack(C.media.border_color))
-					follower.backdrop.overlay:SetVertexColor(0.1, 0.1, 0.1, 1)
+					follower.backdrop.overlay:SetVertexColor(unpack(C.media.overlay_color))
 					follower.PortraitFrame.backdrop:SetBackdropBorderColor(unpack(C.media.border_color))
 				end
 			end
@@ -403,7 +403,7 @@ local function LoadSkin()
 
 		unselectedTab:SetNormalTexture(0)
 		unselectedTab.backdrop:SetBackdropBorderColor(unpack(C.media.border_color))
-		unselectedTab.backdrop.overlay:SetVertexColor(0.1, 0.1, 0.1, 1)
+		unselectedTab.backdrop.overlay:SetVertexColor(unpack(C.media.overlay_color))
 
 		self:SetNormalTexture(0)
 		self.backdrop:SetBackdropBorderColor(1, 0.82, 0, 1)
@@ -586,7 +586,7 @@ local function LoadSkin()
 				button.backdrop.overlay:SetVertexColor(1 * 0.3, 0.82 * 0.3, 0, 1)
 			else
 				button.backdrop:SetBackdropBorderColor(unpack(C.media.border_color))
-				button.backdrop.overlay:SetVertexColor(0.1, 0.1, 0.1, 1)
+				button.backdrop.overlay:SetVertexColor(unpack(C.media.overlay_color))
 			end
 		end
 	end)
@@ -692,7 +692,7 @@ local function LoadSkin()
 						follower.PortraitFrame.backdrop:SetBackdropBorderColor(1, 0.82, 0, 1)
 					else
 						follower.backdrop:SetBackdropBorderColor(unpack(C.media.border_color))
-						follower.backdrop.overlay:SetVertexColor(0.1, 0.1, 0.1, 1)
+						follower.backdrop.overlay:SetVertexColor(unpack(C.media.overlay_color))
 						follower.PortraitFrame.backdrop:SetBackdropBorderColor(unpack(C.media.border_color))
 					end
 				end

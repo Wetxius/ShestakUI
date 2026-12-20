@@ -49,7 +49,7 @@ local function FilterIcons()
 		local tooltip_hide = function(self)
 			GameTooltip:Hide()
 			if self.overlay then
-				self.overlay:SetVertexColor(0.1, 0.1, 0.1, 1)
+				self.overlay:SetVertexColor(unpack(C.media.overlay_color))
 			end
 		end
 

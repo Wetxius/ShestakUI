@@ -799,7 +799,7 @@ function Stuffing:ToggleSlots(frame, first)
 	end
 
 	tabSelected.overlay:SetVertexColor(0.4, 0.4, 0.4, 1)
-	tabEmpty.overlay:SetVertexColor(0.1, 0.1, 0.1, 1)
+	tabEmpty.overlay:SetVertexColor(unpack(C.media.overlay_color))
 end
 
 local function DragFunction(self, mode)

@@ -67,7 +67,7 @@ for i, unit in pairs(units) do
 
 		unit.FirstAttack:SetPoint("LEFT", unit.HealthBarBackdrop, "RIGHT", 5, 0)
 		unit.FirstAttack:SetTexCoord(unit.SpeedIcon:GetTexCoord())
-		unit.FirstAttack:SetVertexColor(0.1, 0.1, 0.1, 1)
+		unit.FirstAttack:SetVertexColor(unpack(C.media.overlay_color))
 
 		unit.Level:SetPoint("BOTTOMLEFT", unit.Icon, "BOTTOMLEFT", 2, 0)
 	else
@@ -83,7 +83,7 @@ for i, unit in pairs(units) do
 
 		unit.FirstAttack:SetPoint("RIGHT", unit.HealthBarBackdrop, "LEFT", -5, 0)
 		unit.FirstAttack:SetTexCoord(0.5, 0, 0.5, 1)
-		unit.FirstAttack:SetVertexColor(0.1, 0.1, 0.1, 1)
+		unit.FirstAttack:SetVertexColor(unpack(C.media.overlay_color))
 
 		unit.Level:SetPoint("BOTTOMRIGHT", unit.Icon, "BOTTOMRIGHT", -2, 0)
 	end
