@@ -143,13 +143,11 @@ function MapFrame.Menu(self, level)
 	info.text = "ShestakUI"
 
 	UIDropDownMenu_AddButton(info)
-	info.text = nil
 
-	info.isTitle = nil
-	info.disabled = nil
-	info.notCheckable = nil
-	info.isNotRadio = true
-	info.keepShownOnClick = true
+	-- Coords
+	-- wipe(info)
+	-- info.isNotRadio = true
+	-- info.keepShownOnClick = true
 
 	-- info.text = L_MAP_COORDS
 	-- info.checked = function()
@@ -167,7 +165,9 @@ function MapFrame.Menu(self, level)
 	-- end
 	-- UIDropDownMenu_AddButton(info)
 
+	-- Fog of war
 	if C.minimap.fog_of_war == true then
+		wipe(info)
 		info.text = L_MAP_FOG
 		info.checked = function()
 			return ShestakUISettingsPerChar.FogOfWar == true
