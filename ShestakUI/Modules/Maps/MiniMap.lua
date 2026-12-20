@@ -371,6 +371,7 @@ local MinimapArea = CreateFrame("Frame", nil, Minimap)
 MinimapArea:SetPassThroughButtons("LeftButton")
 MinimapArea:SetPropagateMouseMotion(true)
 MinimapArea:SetAllPoints()
+MinimapArea:SetFrameLevel(Minimap:GetFrameLevel() + 10)
 
 MinimapArea:SetScript("OnMouseUp", function(_, button)
 	local position = MinimapAnchor:GetPoint()
