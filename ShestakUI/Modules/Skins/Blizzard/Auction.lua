@@ -234,10 +234,14 @@ local function LoadSkin()
 	AuctionHouseFrame.BuyDialog:StripTextures()
 	AuctionHouseFrame.BuyDialog:SetTemplate("Transparent")
 
-	T.SkinEditBox(BidAmountGold)	-- FIXME: There are another frames with the same name on bids page and are unskinned
-	BidAmountGold.backdrop:SetPoint("BOTTOMRIGHT", 0, 0)
-	T.SkinEditBox(BidAmountSilver)
-	BidAmountSilver.backdrop:SetPoint("BOTTOMRIGHT", -10, 0)
+	-- Buy page and Bids page have frames with the same global name, so use parent keys
+	for _, frame in pairs({AuctionHouseFrame.ItemBuyFrame, AuctionHouseFrameAuctionsFrame}) do
+		local money = frame.BidFrame.BidAmount
+		T.SkinEditBox(money.gold)
+		T.SkinEditBox(money.silver)
+
+		money.silver:SetPoint("LEFT", money.gold, "RIGHT", 4, 0)
+	end
 
 	-- WoW Token
 	AuctionHouseFrame.WoWTokenResults:StripTextures()
