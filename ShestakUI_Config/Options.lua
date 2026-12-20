@@ -3431,8 +3431,8 @@ do
 	local raid_tools = ns.CreateCheckBox(parent, "raid_tools")
 	raid_tools:SetPoint("TOPLEFT", parent.subText, "BOTTOMLEFT", 0, 0)
 
-	--BETA local shift_marking = ns.CreateCheckBox(parent, "shift_marking")
-	-- shift_marking:SetPoint("TOPLEFT", raid_tools, "BOTTOMLEFT", 0, 0)
+	local shift_marking = ns.CreateCheckBox(parent, "shift_marking")
+	shift_marking:SetPoint("TOPLEFT", raid_tools, "BOTTOMLEFT", 0, 0)
 
 	local afk_spin_camera = ns.CreateCheckBox(parent, "afk_spin_camera")
 	afk_spin_camera:SetPoint("TOPLEFT", shift_marking or raid_tools, "BOTTOMLEFT", 0, 0)
