@@ -64,7 +64,7 @@ SkinBlizzUI:SetScript("OnEvent", function(_, _, addon)
 		local function SetOriginalBackdrop(self)
 			self.backdrop:SetBackdropBorderColor(unpack(C.media.border_color))
 			if self.backdrop.overlay then
-				self.backdrop.overlay:SetVertexColor(0.1, 0.1, 0.1, 1)
+				self.backdrop.overlay:SetVertexColor(unpack(C.media.overlay_color))
 			end
 		end
 
@@ -288,9 +288,9 @@ SkinBlizzUI:SetScript("OnEvent", function(_, _, addon)
 				end
 
 				if frame.ScrollBar and not frame.ScrollBar.styled then
-						T.SkinScrollBar(frame.ScrollBar)
-						frame.ScrollBar.styled = true
-					end
+					T.SkinScrollBar(frame.ScrollBar)
+					frame.ScrollBar.styled = true
+				end
 
 				for i = 1, frame:GetNumChildren() do
 					local child = select(i, frame:GetChildren())
@@ -310,6 +310,52 @@ SkinBlizzUI:SetScript("OnEvent", function(_, _, addon)
 					end
 				end
 			end
+
+			local function CreateMenuCheckboxTexture(frame, anchor, size, color, drawLayer, drawLevel)
+				local texture = frame:AttachTexture()
+				texture:SetDrawLayer(drawLayer, drawLevel)
+				texture:SetColorTexture(unpack(color))
+				texture:SetPoint("CENTER", anchor, "CENTER")
+				texture:SetSize(size, size)
+			end
+
+			local function skinCheckbox(frame, isRadio)
+				local size = isRadio and 6 or 9
+				frame.leftTexture1:SetVertexColor(0, 0, 0, 0)
+				CreateMenuCheckboxTexture(frame, frame.leftTexture1, size + 6, C.media.backdrop_color, "BACKGROUND", 0)
+				CreateMenuCheckboxTexture(frame, frame.leftTexture1, size + 4, C.media.border_color, "BORDER", 0)
+				CreateMenuCheckboxTexture(frame, frame.leftTexture1, size + 2, C.media.backdrop_color, "ARTWORK", 0)
+				CreateMenuCheckboxTexture(frame, frame.leftTexture1, size, C.media.overlay_color, "ARTWORK", 1)
+
+				local color = isRadio and {1, 0.82, 1, 0.8} or {1, 0.82, 0, 0.8}
+				if frame.leftTexture2 then
+					frame.leftTexture2:SetColorTexture(unpack(color))
+					frame.leftTexture2:ClearAllPoints()
+					frame.leftTexture2:SetPoint("CENTER", frame.leftTexture1, "CENTER")
+					frame.leftTexture2:SetSize(size, size)
+					frame.leftTexture2:SetDrawLayer("ARTWORK", 2)
+				end
+			end
+
+			hooksecurefunc(MenuVariants, "CreateCheckbox", function(_, frame)
+				if frame.leftTexture1 and frame.leftTexture1:GetAtlas() == "common-dropdown-ticksquare" then
+					skinCheckbox(frame)
+				end
+			end)
+
+			hooksecurefunc(MenuVariants, "CreateRadio", function(_, frame)
+				if frame.leftTexture1 and frame.leftTexture1:GetAtlas() == "common-dropdown-tickradial" then
+					skinCheckbox(frame, true)
+				end
+			end)
+
+			hooksecurefunc(UnitPopupVoiceLevelsMixin, "OnAttach", function(self)
+				local slider = self.Slider
+				if slider and not slider.styled then
+					T.SkinSlider(slider)
+					slider.styled = true
+				end
+			end)
 
 			local function OpenMenu(manager, _, menuDescription)
 				local menu = manager:GetOpenMenu()
