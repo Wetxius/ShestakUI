@@ -1354,7 +1354,7 @@ end
 function T.ReplaceIconString(frame, text, iconSize)
 	if not text then text = frame:GetText() end
 	if not text or text == "" then return end
-	if not iconSize then iconSize = 14 end
+	if not iconSize then iconSize = 15 end
 
 	local newText, count = gsub(text, "|T([^:]-):[%d+:]+|t", "|T%1:"..iconSize..":"..iconSize..":0:0:64:64:5:59:5:59|t")
 	if count > 0 then frame:SetFormattedText("%s", newText) end
