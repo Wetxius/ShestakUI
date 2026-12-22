@@ -351,7 +351,6 @@ SkinBlizzUI:SetScript("OnEvent", function(_, _, addon)
 				end
 			end)
 
-			local hookedIcons = setmetatable({}, {__mode = "k"})
 			hooksecurefunc(MenuMixin, "SetMenuDescription", function(self)
 				local menuFrame = self:ToProxy()
 				for i = 1, menuFrame:GetNumChildren() do
@@ -359,10 +358,6 @@ SkinBlizzUI:SetScript("OnEvent", function(_, _, addon)
 					for _, region in next, {element:GetRegions()} do
 						if region:IsObjectType("FontString") then
 							T.ReplaceIconString(region)
-							if not hookedIcons[region] then
-								hooksecurefunc(region, "SetText", T.ReplaceIconString)
-								hookedIcons[region] = true
-							end
 						end
 					end
 				end
