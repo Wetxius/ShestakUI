@@ -85,85 +85,49 @@ end)
 ----------------------------------------------------------------------------------------
 --	Set mouseover for bars
 ----------------------------------------------------------------------------------------
+local function SetButtonsAlpha(name, alpha, first, last)
+	for i = first or 1, last or 12 do
+		_G[name..i]:SetAlpha(alpha)
+		T.HideSpiral(_G[name..i.."Cooldown"], alpha)
+	end
+end
+
 function RightBarMouseOver(alpha)
 	RightActionBarAnchor:SetAlpha(alpha)
 	PetActionBarAnchor:SetAlpha(alpha)
 	StanceBarAnchor:SetAlpha(alpha)
 
 	if MultiBarLeft:IsShown() then
-		for i = 1, 12 do
-			local b = _G["MultiBarLeftButton"..i]
-			b:SetAlpha(alpha)
-			local c = _G["MultiBarLeftButton"..i.."Cooldown"]
-			T.HideSpiral(c, alpha)
-		end
+		SetButtonsAlpha("MultiBarLeftButton", alpha)
 		MultiBarLeft:SetAlpha(alpha)
 	end
 
 	if MultiBarRight:IsShown() then
-		for i = 1, 12 do
-			local b = _G["MultiBarRightButton"..i]
-			b:SetAlpha(alpha)
-			local c = _G["MultiBarRightButton"..i.."Cooldown"]
-			T.HideSpiral(c, alpha)
-		end
+		SetButtonsAlpha("MultiBarRightButton", alpha)
 		MultiBarRight:SetAlpha(alpha)
 	end
 
-	if C.actionbar.rightbars > 2 then
-		if MultiBar5:IsShown() then
-			for i = 1, 12 do
-				local b = _G["MultiBar5Button"..i]
-				b:SetAlpha(alpha)
-				local c = _G["MultiBar5Button"..i.."Cooldown"]
-				T.HideSpiral(c, alpha)
-			end
-			MultiBar5:SetAlpha(alpha)
-		end
+	if C.actionbar.rightbars > 2 and MultiBar5:IsShown() then
+		SetButtonsAlpha("MultiBar5Button", alpha)
+		MultiBar5:SetAlpha(alpha)
 	end
 
-	if C.actionbar.petbar_horizontal == false and C.actionbar.petbar_hide == false then
-		if PetHolder:IsShown() then
-			for i = 1, 10 do
-				local b = _G["PetActionButton"..i]
-				b:SetAlpha(alpha)
-				local c = _G["PetActionButton"..i.."Cooldown"]
-				T.HideSpiral(c, alpha)
-			end
-			PetHolder:SetAlpha(alpha)
-		end
+	if C.actionbar.petbar_horizontal == false and C.actionbar.petbar_hide == false and PetHolder:IsShown() then
+		PetBarMouseOver(alpha)
 	end
 
-	if C.actionbar.stancebar_horizontal == false and C.actionbar.stancebar_hide == false then
-		if StanceHolder:IsShown() then
-			for i = 1, 10 do
-				local b = _G["StanceButton"..i]
-				b:SetAlpha(alpha)
-				local c = _G["StanceButton"..i.."Cooldown"]
-				T.HideSpiral(c, alpha)
-			end
-			StanceHolder:SetAlpha(alpha)
-		end
+	if C.actionbar.stancebar_horizontal == false and C.actionbar.stancebar_hide == false and StanceHolder:IsShown() then
+		StanceBarMouseOver(alpha)
 	end
 end
 
 function StanceBarMouseOver(alpha)
-	for i = 1, 10 do
-		local b = _G["StanceButton"..i]
-		b:SetAlpha(alpha)
-		local c = _G["StanceButton"..i.."Cooldown"]
-		T.HideSpiral(c, alpha)
-	end
+	SetButtonsAlpha("StanceButton", alpha, 1, 10)
 	StanceHolder:SetAlpha(alpha)
 end
 
 function PetBarMouseOver(alpha)
-	for i = 1, 10 do
-		local b = _G["PetActionButton"..i]
-		b:SetAlpha(alpha)
-		local c = _G["PetActionButton"..i.."Cooldown"]
-		T.HideSpiral(c, alpha)
-	end
+	SetButtonsAlpha("PetActionButton", alpha, 1, 10)
 	PetHolder:SetAlpha(alpha)
 end
 
@@ -174,44 +138,18 @@ if C.actionbar.rightbars_mouseover == true then
 end
 
 function BottomBarMouseOver(alpha)
-	for i = 1, 12 do
-		local b = _G["ActionButton"..i]
-		b:SetAlpha(alpha)
-		local c = _G["ActionButton"..i.."Cooldown"]
-		T.HideSpiral(c, alpha)
-	end
+	SetButtonsAlpha("ActionButton", alpha)
 
 	if C.actionbar.bottombars > 1 and MultiBarBottomLeft:IsShown() then
-		for i = 1, 12 do
-			local b = _G["MultiBarBottomLeftButton"..i]
-			b:SetAlpha(alpha)
-			local c = _G["MultiBarBottomLeftButton"..i.."Cooldown"]
-			T.HideSpiral(c, alpha)
-		end
+		SetButtonsAlpha("MultiBarBottomLeftButton", alpha)
 	end
 
 	if C.actionbar.bottombars > 2 and MultiBarBottomRight:IsShown() then
 		if C.actionbar.toggle_mode == true and ShestakUISettingsPerChar.BottomBars == 1 then
-			for i = 4, 6 do
-				local b = _G["MultiBarBottomRightButton"..i]
-				b:SetAlpha(alpha)
-				local c = _G["MultiBarBottomRightButton"..i.."Cooldown"]
-				T.HideSpiral(c, alpha)
-			end
-
-			for i = 10, 12 do
-				local b = _G["MultiBarBottomRightButton"..i]
-				b:SetAlpha(alpha)
-				local c = _G["MultiBarBottomRightButton"..i.."Cooldown"]
-				T.HideSpiral(c, alpha)
-			end
+			SetButtonsAlpha("MultiBarBottomRightButton", alpha, 4, 6)
+			SetButtonsAlpha("MultiBarBottomRightButton", alpha, 10, 12)
 		else
-			for i = 1, 12 do
-				local b = _G["MultiBarBottomRightButton"..i]
-				b:SetAlpha(alpha)
-				local c = _G["MultiBarBottomRightButton"..i.."Cooldown"]
-				T.HideSpiral(c, alpha)
-			end
+			SetButtonsAlpha("MultiBarBottomRightButton", alpha)
 		end
 	end
 end
@@ -230,88 +168,48 @@ if C.actionbar.bottombars_mouseover then
 end
 
 function Bar1MouseOver(alpha)
-	for i = 1, 12 do
-		local b = _G["ActionButton"..i]
-		b:SetAlpha(alpha)
-		local c = _G["ActionButton"..i.."Cooldown"]
-		T.HideSpiral(c, alpha)
-	end
+	SetButtonsAlpha("ActionButton", alpha)
 end
 
 function Bar2MouseOver(alpha)
 	if MultiBarBottomLeft:IsShown() then
-		for i = 1, 12 do
-			local b = _G["MultiBarBottomLeftButton"..i]
-			b:SetAlpha(alpha)
-			local c = _G["MultiBarBottomLeftButton"..i.."Cooldown"]
-			T.HideSpiral(c, alpha)
-		end
+		SetButtonsAlpha("MultiBarBottomLeftButton", alpha)
 	end
 end
 
 function Bar3MouseOver(alpha)
 	if MultiBarLeft:IsShown() then
-		for i = 1, 12 do
-			local b = _G["MultiBarLeftButton"..i]
-			b:SetAlpha(alpha)
-			local c = _G["MultiBarLeftButton"..i.."Cooldown"]
-			T.HideSpiral(c, alpha)
-		end
+		SetButtonsAlpha("MultiBarLeftButton", alpha)
 	end
 end
 
 function Bar4MouseOver(alpha)
 	if MultiBarRight:IsShown() then
-		for i = 1, 12 do
-			local b = _G["MultiBarRightButton"..i]
-			b:SetAlpha(alpha)
-			local c = _G["MultiBarRightButton"..i.."Cooldown"]
-			T.HideSpiral(c, alpha)
-		end
+		SetButtonsAlpha("MultiBarRightButton", alpha)
 	end
 end
 
 function Bar5MouseOver(alpha)
 	if MultiBarBottomRight:IsShown() then
-		for i = 1, 12 do
-			local b = _G["MultiBarBottomRightButton"..i]
-			b:SetAlpha(alpha)
-			local c = _G["MultiBarBottomRightButton"..i.."Cooldown"]
-			T.HideSpiral(c, alpha)
-		end
+		SetButtonsAlpha("MultiBarBottomRightButton", alpha)
 	end
 end
 
 function Bar6MouseOver(alpha)
 	if MultiBar5:IsShown() then
-		for i = 1, 12 do
-			local b = _G["MultiBar6Button"..i]
-			b:SetAlpha(alpha)
-			local c = _G["MultiBar6Button"..i.."Cooldown"]
-			T.HideSpiral(c, alpha)
-		end
+		SetButtonsAlpha("MultiBar5Button", alpha)
 	end
 end
 
 function Bar7MouseOver(alpha)
 	if MultiBar6:IsShown() then
-		for i = 1, 12 do
-			local b = _G["MultiBar6Button"..i]
-			b:SetAlpha(alpha)
-			local c = _G["MultiBar6Button"..i.."Cooldown"]
-			T.HideSpiral(c, alpha)
-		end
+		SetButtonsAlpha("MultiBar6Button", alpha)
 	end
 end
 
 function Bar8MouseOver(alpha)
 	if MultiBar7:IsShown() then
-		for i = 1, 12 do
-			local b = _G["MultiBar7Button"..i]
-			b:SetAlpha(alpha)
-			local c = _G["MultiBar7Button"..i.."Cooldown"]
-			T.HideSpiral(c, alpha)
-		end
+		SetButtonsAlpha("MultiBar7Button", alpha)
 	end
 end
 
