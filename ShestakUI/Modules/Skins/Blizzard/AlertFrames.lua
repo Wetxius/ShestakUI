@@ -262,7 +262,10 @@ local function LoadSkin()
 
 	local function SkinWorldQuestCompleteAlert(frame)
 		frame:SetAlpha(1)
-		hooksecurefunc(frame, "SetAlpha", forceAlpha)
+		if not frame.hooked then
+			hooksecurefunc(frame, "SetAlpha", forceAlpha)
+			frame.hooked = true
+		end
 
 		if not frame.backdrop then
 			frame:CreateBackdrop("Transparent")
