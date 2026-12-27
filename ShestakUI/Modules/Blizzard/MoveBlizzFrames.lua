@@ -15,20 +15,38 @@ local frames = {
 	"StaticPopup2", "ScrollOfResurrectionSelectionFrame", "CommunitiesFrame", "ShestakUIOptionsPanel"
 }
 
+local moving
+local function StopMoving()
+	if moving then
+		moving:StopMovingOrSizing()
+		moving = nil
+	end
+end
+
+local function StartMoving(self)
+	if self:CanChangeProtectedState() then -- windows with secure buttons can't be moved in combat
+		self:StartMoving()
+		moving = self
+	end
+end
+
+local function MakeMovable(frame)
+	frame:EnableMouse(true)
+	frame:SetMovable(true)
+	frame:SetClampedToScreen(true)
+	frame:RegisterForDrag("LeftButton")
+	frame:SetScript("OnDragStart", StartMoving)
+	frame:SetScript("OnDragStop", StopMoving)
+end
+
 for _, v in pairs(frames) do
 	if _G[v] then
-		_G[v]:EnableMouse(true)
-		_G[v]:SetMovable(true)
-		_G[v]:SetClampedToScreen(true)
-		_G[v]:RegisterForDrag("LeftButton")
-		_G[v]:SetScript("OnDragStart", function(self) self:StartMoving() end)
-		_G[v]:SetScript("OnDragStop", function(self) self:StopMovingOrSizing() end)
+		MakeMovable(_G[v])
 	end
 end
 
 local AddOnFrames = {
 	["Blizzard_AchievementUI"] = {"AchievementFrame"},
-	["Blizzard_ArchaeologyUI"] = {"ArchaeologyFrame"},
 	["Blizzard_ArtifactUI"] = {"ArtifactRelicForgeFrame"},
 	["Blizzard_AuctionHouseUI"] = {"AuctionHouseFrame"},
 	["Blizzard_BarberShopUI"] = {"BarberShopFrame"},
@@ -59,9 +77,28 @@ local AddOnFrames = {
 	["Blizzard_TrainerUI"] = {"ClassTrainerFrame"},
 }
 
+local function MoveAddOnFrames(addon)
+	for _, v in pairs(AddOnFrames[addon]) do
+		local addonFrame = _G[v]
+		if addonFrame and addonFrame:CanChangeProtectedState() then -- prevent error when open in combat
+			MakeMovable(addonFrame)
+		end
+	end
+end
+
+for addon in pairs(AddOnFrames) do
+	MoveAddOnFrames(addon) -- already loaded by another addon, e.g. MacroFrame by Macro Toolkit
+end
+
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("ADDON_LOADED")
-frame:SetScript("OnEvent", function(_, _, addon)
+frame:RegisterEvent("PLAYER_REGEN_DISABLED")
+frame:SetScript("OnEvent", function(_, event, addon)
+	if event == "PLAYER_REGEN_DISABLED" then
+		StopMoving() -- last chance, StopMovingOrSizing is blocked in combat too
+		return
+	end
+
 	-- Fix move
 	if addon == "Blizzard_EncounterJournal" then
 		local replacement = function(rewardFrame)
@@ -81,17 +118,6 @@ frame:SetScript("OnEvent", function(_, _, addon)
 		end
 	end
 	if AddOnFrames[addon] then
-		for _, v in pairs(AddOnFrames[addon]) do
-			if _G[v] then
-				if (v == "PlayerSpellsFrame" or v == "ProfessionsBookFrame") and not InCombatLockdown() then -- prevent error when open in combat
-					_G[v]:EnableMouse(true)
-					_G[v]:SetMovable(true)
-					_G[v]:SetClampedToScreen(true)
-					_G[v]:RegisterForDrag("LeftButton")
-					_G[v]:SetScript("OnDragStart", function(self) self:StartMoving() end)
-					_G[v]:SetScript("OnDragStop", function(self) self:StopMovingOrSizing() end)
-				end
-			end
-		end
+		MoveAddOnFrames(addon)
 	end
 end)
