@@ -25,7 +25,8 @@ tinymap:SetScript("OnEvent", function(_, _, addon)
 
 	frame:SetClampedToScreen(true)
 
-	frame:SetScript("OnUpdate", _G.MapCanvasMixin.OnUpdate)
+	BattlefieldMapTab:StripTextures()
+	BattlefieldMapTab.Text:Hide()
 	T.SkinSlider(OpacityFrameSlider)
 
 	frame.ScrollContainer:HookScript("OnMouseUp", function(_, btn)
