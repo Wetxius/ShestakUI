@@ -75,12 +75,16 @@ local faneifyTab = function(frame, selected)
 			if C.chat.tabs_mouseover ~= true then
 				frame:SetAlpha(1)
 
-				if i ~= 2 then
-					-- Might not be the best solution, but we avoid hooking into the UIFrameFade
-					-- system this way.
-					frame.SetAlpha = UIFrameFadeRemoveFrame
-				else
-					frame.SetAlpha = ChatFrame2_SetAlpha
+				hooksecurefunc(frame, "SetAlpha", function(self, alpha)
+					if alpha ~= 1 then
+						self:SetAlpha(1)
+					end
+					if i == 2 then
+						ChatFrame2_SetAlpha(self, alpha)
+					end
+				end)
+
+				if i == 2 then
 					frame.GetAlpha = ChatFrame2_GetAlpha
 
 					-- We do this here as people might be using AddonLoader together with Fane
