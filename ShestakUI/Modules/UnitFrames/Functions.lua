@@ -521,14 +521,11 @@ T.UpdateClassMana = function(self, elapsed)
 			self.ClassMana:SetAlpha(alpha)
 
 			local percMana = UnitPowerPercent("player", 0, true, CurveConstants.ScaleTo100)
-			if self.Power.value:GetText() then
-				self.ClassMana:SetPoint("RIGHT", self.Power.value, "LEFT", -1, 0)
-				self.ClassMana:SetFormattedText("%d%%|r |cffD7BEA5-|r", percMana)
-				self.ClassMana:SetJustifyH("RIGHT")
-			else
-				self.ClassMana:SetPoint("LEFT", self.Power, "LEFT", 4, 0)
-				self.ClassMana:SetFormattedText("%d%%", percMana)
-			end
+			local powerText = C_StringUtil.TruncateWhenZero(UnitPower("player"))
+			local dash = C_StringUtil.WrapString(powerText, " |cffD7BEA5-|r|c00FFFFFF", "|r")
+			self.ClassMana:SetPoint("RIGHT", self.Power.value, "RIGHT", 0, 0)
+			self.ClassMana:SetFormattedText("%d%%|r%s", percMana, dash)
+			self.ClassMana:SetJustifyH("RIGHT")
 		end
 	else
 		self.ClassMana:SetAlpha(0)
