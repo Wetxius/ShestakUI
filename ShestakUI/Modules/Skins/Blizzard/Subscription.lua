@@ -10,7 +10,7 @@ local function LoadSkin()
 
 	frame:StripTextures()
 	frame:SetTemplate("Transparent")
-	frame.ShadowOverlay:Hide()
+	if frame.ShadowOverlay then frame.ShadowOverlay:Hide() end
 
 	frame.ClosePanelButton:SkinButton()
 
