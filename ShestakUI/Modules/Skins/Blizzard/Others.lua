@@ -311,15 +311,20 @@ SkinBlizzUI:SetScript("OnEvent", function(_, _, addon)
 				texture:SetColorTexture(unpack(color))
 				texture:SetPoint("CENTER", anchor, "CENTER")
 				texture:SetSize(size, size)
+				return texture
 			end
 
 			local function skinCheckbox(frame, isRadio)
 				local size = isRadio and 6 or 9
 				frame.leftTexture1:SetVertexColor(0, 0, 0, 0)
-				CreateMenuCheckboxTexture(frame, frame.leftTexture1, size + 6, C.media.backdrop_color, "BACKGROUND", 0)
-				CreateMenuCheckboxTexture(frame, frame.leftTexture1, size + 4, C.media.border_color, "BORDER", 0)
-				CreateMenuCheckboxTexture(frame, frame.leftTexture1, size + 2, C.media.backdrop_color, "ARTWORK", 0)
-				CreateMenuCheckboxTexture(frame, frame.leftTexture1, size, C.media.overlay_color, "ARTWORK", 1)
+				if not frame.SkinTextures then
+					frame.SkinTextures = {
+						CreateMenuCheckboxTexture(frame, frame.leftTexture1, size + 6, C.media.backdrop_color, "BACKGROUND", 0),
+						CreateMenuCheckboxTexture(frame, frame.leftTexture1, size + 4, C.media.border_color, "BORDER", 0),
+						CreateMenuCheckboxTexture(frame, frame.leftTexture1, size + 2, C.media.backdrop_color, "ARTWORK", 0),
+						CreateMenuCheckboxTexture(frame, frame.leftTexture1, size, C.media.overlay_color, "ARTWORK", 1)
+					}
+				end
 
 				local color = isRadio and {1, 0.82, 1, 0.8} or {1, 0.82, 0, 0.8}
 				if frame.leftTexture2 then
@@ -340,6 +345,14 @@ SkinBlizzUI:SetScript("OnEvent", function(_, _, addon)
 			hooksecurefunc(MenuVariants, "CreateRadio", function(_, frame)
 				if frame.leftTexture1 and frame.leftTexture1:GetAtlas() == "common-dropdown-tickradial" then
 					skinCheckbox(frame, true)
+				end
+			end)
+
+			hooksecurefunc(MenuTemplates, "SetHierarchyEnabled", function(frame)
+				if frame.leftTexture1 and frame.leftTexture1:GetAtlas() == "common-dropdown-tickradial" and not frame.leftTexture1:IsShown() then
+					for _, texture in next, frame.SkinTextures do
+						texture:Hide() -- in Talent dropdown
+					end
 				end
 			end)
 
