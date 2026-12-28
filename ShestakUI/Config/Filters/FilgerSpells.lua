@@ -371,8 +371,6 @@ C["filger_spells"] = {
 			{spellID = 61336, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Barkskin
 			{spellID = 22812, unitID = "player", caster = "player", filter = "BUFF"},
-			-- Savage Roar
-			{spellID = 52610, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Berserk
 			{spellID = 106951, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Tiger's Fury
