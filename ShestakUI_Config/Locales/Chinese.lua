@@ -301,6 +301,7 @@ L.tooltip_raid_icon = "团队标记"
 L.tooltip_who_targetting = "关注成员(在队伍/团队中谁以目标為目标)"
 L.tooltip_item_count = "物品的简易统计"
 L.tooltip_unit_role = "角色类型"
+L.tooltip_mythic_score_desc = "显示玩家的史诗钥石评分"
 L.tooltip_instance_lock = "副本进度比较"
 L.tooltip_mount = "坐骑来源"
 

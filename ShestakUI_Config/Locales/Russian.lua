@@ -302,6 +302,7 @@ L.tooltip_raid_icon = "Рейдовые метки"
 L.tooltip_who_targetting = "Показать, кто выбрал целью данного персонажа"
 L.tooltip_item_count = "Количество предметов в сумках и банке"
 L.tooltip_unit_role = "Роль игрока"
+L.tooltip_mythic_score_desc = "Показывать рейтинг Mythic+ игрока"
 L.tooltip_instance_lock = "Ваш статус прохождения подземелий в подсказке"
 L.tooltip_mount = "Источник средства передвижения"
 

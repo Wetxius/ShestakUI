@@ -340,6 +340,7 @@ C["tooltip"] = {
 	["show_shift"] = true,						-- Show item levels and spec when Shift is pressed
 	["raid_icon"] = false,						-- Raid icon
 	["unit_role"] = false,						-- Unit role in tooltip
+	["mythic_score"] = false,					-- Mythic+ score in tooltip
 	["who_targetting"] = false,					-- Show who is targetting the unit (in raid or party)
 	["spell_id"] = false,						-- Id number spells (/si to print buff info in chat)
 	["item_count"] = false,						-- Item count in bags and bank

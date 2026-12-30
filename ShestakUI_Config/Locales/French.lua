@@ -299,6 +299,7 @@ L.tooltip_raid_icon = "Afficher l'îcone de raid"
 L.tooltip_who_targetting = "Afficher qui cible actuellement l'unité qui est dans votre groupe/raid"
 L.tooltip_item_count = "Afficher le nombre d'objets possédés dans les sacs et à la banque"
 L.tooltip_unit_role = "Afficher les rôles"
+L.tooltip_mythic_score_desc = "Afficher le score Mythique+ du joueur"
 L.tooltip_instance_lock = "Afficher le verrouillage de votre instance"
 L.tooltip_mount = "Source de la monture"
 

@@ -2287,8 +2287,11 @@ do
 	unit_role:SetPoint("LEFT", raid_icon, "RIGHT", 320, 0)
 	unit_role.Text:SetWidth(200)
 
+	local mythic_score = ns.CreateCheckBox(parent, "mythic_score", DUNGEON_SCORE)
+	mythic_score:SetPoint("TOPLEFT", raid_icon, "BOTTOMLEFT", 0, 0)
+
 	local who_targetting = ns.CreateCheckBox(parent, "who_targetting")
-	who_targetting:SetPoint("TOPLEFT", raid_icon, "BOTTOMLEFT", 0, 0)
+	who_targetting:SetPoint("TOPLEFT", mythic_score, "BOTTOMLEFT", 0, 0)
 
 	local spell_id = ns.CreateCheckBox(parent, "spell_id")
 	spell_id:SetPoint("TOPLEFT", who_targetting, "BOTTOMLEFT", 0, 0)

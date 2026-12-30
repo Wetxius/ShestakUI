@@ -299,6 +299,7 @@ L.tooltip_raid_icon = "Visualizza i marchi d'incursione nei suggerimenti"
 L.tooltip_who_targetting = "Visualizza chi ha in bersaglio l'unità che è nel tuo gruppo/incursione"
 L.tooltip_item_count = "Conteggio oggetti"
 L.tooltip_unit_role = "Ruolo dell'unità"
+L.tooltip_mythic_score_desc = "Mostra il punteggio Mythic+ del giocatore"
 L.tooltip_instance_lock = "Info incursione nei suggerimenti"
 L.tooltip_mount = "Fonte della cavalcatura"
 

@@ -299,6 +299,7 @@ L.tooltip_raid_icon = "Icono de banda"
 L.tooltip_who_targetting = "Muestra quién está marcando la unidad que está en tu grupo/banda"
 L.tooltip_item_count = "Contador del objeto"
 L.tooltip_unit_role = "Rol de la unidad"
+L.tooltip_mythic_score_desc = "Mostrar la puntuación de míticas+ del jugador"
 L.tooltip_instance_lock = "Tu estado de bloqueo de instancia en la descripción"
 L.tooltip_mount = "Fuente de la montura"
 

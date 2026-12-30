@@ -299,6 +299,7 @@ L.tooltip_raid_icon = "Raidsymbol"
 L.tooltip_who_targetting = "Zeige an, wer die Eihneit, die in deiner Gruppe/Raid ist, ins Ziel nimmt"
 L.tooltip_item_count = "Gegenstandsanzahl"
 L.tooltip_unit_role = "Klassenrolle (Tank/Schaden/Heiler)"
+L.tooltip_mythic_score_desc = "Zeigt die Mythisch+-Wertung eines Spielers"
 L.tooltip_instance_lock = "Deine abgeschlossenen Instanzen im Tooltip"
 L.tooltip_mount = "Herkunft des Mounts"
 

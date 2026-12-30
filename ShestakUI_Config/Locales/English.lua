@@ -316,6 +316,7 @@ L.tooltip_raid_icon = "Raid icon"
 L.tooltip_who_targetting = "Display who is targeting the unit that is in your party/raid"
 L.tooltip_item_count = "Item count in bags and bank"
 L.tooltip_unit_role = "Unit role"
+L.tooltip_mythic_score_desc = "Display a player's Mythic+ score"
 L.tooltip_instance_lock = "Your instance lock status in tooltip"
 L.tooltip_mount = "Source of mount"
 
