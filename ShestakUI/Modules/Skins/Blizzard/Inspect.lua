@@ -54,7 +54,8 @@ local function LoadSkin()
 		local icon = _G["Inspect"..slot.."IconTexture"]
 		local slot = _G["Inspect"..slot]
 
-		slot:StripTextures()
+		slot:DisableDrawLayer("BACKGROUND")
+		slot:SetNormalTexture(0)
 		slot:StyleButton()
 
 		icon:CropIcon()
